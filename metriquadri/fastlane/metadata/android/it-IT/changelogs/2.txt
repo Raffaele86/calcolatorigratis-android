@@ -1,0 +1,1 @@
+Le aree con lunghezza o larghezza pari a zero o negativa restano fuori dal totale. All'apertura non compare più un'area vuota in più. Tolto il pulsante «Esporta CSV», che nell'app non funzionava: il risultato si invia con «Condividi risultato».

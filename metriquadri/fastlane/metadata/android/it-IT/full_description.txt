@@ -1,0 +1,22 @@
+Calcolatore Metri Quadri calcola la superficie di stanze e ambienti a partire da lunghezza e larghezza, e somma le aree in un totale unico.
+
+COME FUNZIONA
+Dai un nome a ogni area (soggiorno, camera, cucina…), inserisci lunghezza e larghezza in metri, anche con i decimali, e aggiungi tutte le aree che ti servono. Con «Calcola totale» ottieni la superficie di ogni area e il totale in metri quadri. «Reset» svuota tutto e riparti da capo. Le aree con misure mancanti o non valide restano fuori dal conto, così un campo dimenticato non falsa il totale.
+
+A COSA SERVE
+• capire quanto pavimento, parquet o piastrelle comprare
+• stimare la superficie delle pareti da tinteggiare o dei pavimenti da pulire
+• farti un'idea della superficie calpestabile di un appartamento, stanza per stanza
+• preparare le misure da mandare all'impresa, all'imbianchino o all'agenzia
+
+FUNZIONA SENZA CONNESSIONE
+L'app non chiede nessun permesso, nemmeno l'accesso a internet: i calcoli avvengono sul telefono, anche in aereo o dove non c'è campo. Niente registrazione, niente pubblicità, nessun dato inviato.
+
+CONDIVIDI IL RISULTATO
+Con un tocco mandi totale e dettaglio delle aree via messaggio o email, con la condivisione di Android.
+
+UN LIMITE DA CONOSCERE
+Ogni area è calcolata come un rettangolo, lunghezza per larghezza. Per una stanza a L o con rientranze, dividila in più rettangoli e inseriscili come aree separate: l'app le somma per te.
+
+SOFTWARE LIBERO
+Il codice sorgente è pubblicato con licenza GPL-3.0 o successiva. La versione web dello strumento, con la guida, è su calcolatorigratis.com.

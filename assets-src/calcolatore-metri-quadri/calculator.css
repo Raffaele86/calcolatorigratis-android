@@ -1,0 +1,27 @@
+#mq-calculator button:hover {
+    opacity: 0.9;
+  }
+
+  #mq-calculator button:hover:nth-child(2),
+  #mq-calculator button:hover:nth-child(4) {
+    background-color: #0056b3;
+  }
+
+  #mq-calculator button:hover:nth-child(3) {
+    background-color: #965a05;
+  }
+
+  @media (max-width: 600px) {
+    #mq-calculator input {
+      font-size: 1rem;
+    }
+
+    #mq-calculator button {
+      width: 100%;
+      margin: 5px 0;
+    }
+
+    #mq-calculator div {
+      flex-direction: column;
+    }
+  }

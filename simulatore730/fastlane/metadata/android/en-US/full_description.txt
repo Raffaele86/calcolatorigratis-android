@@ -1,0 +1,28 @@
+Simulatore 730 lets you estimate, before filing, whether your Italian 730/2026 tax return (2025 income) will give you an IRPEF refund or a balance to pay. The app interface is in Italian.
+
+HOW IT WORKS
+Enter your employment income, any other income and the IRPEF already withheld by your employer, as shown in your Certificazione Unica. Then add the expenses you claim. The app computes gross IRPEF with the 2025 brackets (23% up to €28,000, 35% up to €50,000, 43% above), subtracts the tax credits and compares the net tax with the amount already withheld.
+
+WHAT IT TAKES INTO ACCOUNT
+• employment tax credit, with the €65 increase between €25,000 and €35,000 of income
+• additional credit for employees between €20,000 and €40,000 (2025 budget law)
+• medical expenses at 19% above the €129.11 threshold
+• mortgage interest on the first home at 19%, up to €4,000
+• home renovation (2025 expenses): 36%, or 50% for the main residence, on up to €96,000 over 10 instalments
+• furniture bonus at 50% on up to €5,000, over 10 instalments
+• life and accident insurance at 19%, up to €530
+• charitable donations at 26%
+• dependent spouse, and dependent children aged 21 to 29 or with a disability
+Each credit is listed in the result breakdown, item by item.
+
+WORKS OFFLINE
+The app requests no permissions at all, not even internet access: every calculation happens on the phone, also in flight mode or with no signal. No sign-up, no ads, no data sent anywhere.
+
+SHARE THE RESULT
+One tap sends the estimate via message or email, using Android's share sheet.
+
+WHAT IT DOES NOT DO
+It is an estimate for people with employment income. It does not compute regional and municipal surcharges, pension income credits, the "trattamento integrativo", the exempt amount for incomes up to €20,000, or the caps on credits for higher incomes. It does not replace the pre-filled 730 from the Agenzia delle Entrate or the help of a CAF. The app is not affiliated with the Agenzia delle Entrate or any other public body.
+
+FREE SOFTWARE
+The source code is released under the GPL-3.0-or-later licence. The web version of this tool, with a guide in Italian, is at calcolatorigratis.com.

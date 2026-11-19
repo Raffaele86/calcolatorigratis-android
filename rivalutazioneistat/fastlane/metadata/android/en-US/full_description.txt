@@ -1,0 +1,22 @@
+Rivalutazione ISTAT Affitto works out the new rent of an Italian lease after the yearly update, based on the change in the consumer price index for blue- and white-collar households excluding tobacco (FOI), the index ISTAT publishes for monetary revaluations such as rent updates. The app interface is in Italian.
+
+HOW IT WORKS
+Enter the current monthly rent, choose whether the contract applies 75% or 100% of the ISTAT change, and set the month and year from which the increase applies. The app uses the annual change of the month before the start month and shows the new rent, the monthly and the yearly increase, with the calculation breakdown.
+
+INDEX DATA INCLUDED
+The annual FOI changes from January 2024 to October 2026 are built into the app, taken from the data published by ISTAT. For later months, enter the change published by ISTAT by hand in the advanced options: the app does not use estimates or values it does not have.
+
+WHO IT IS FOR
+Landlords preparing a rent update request, and tenants checking that the requested increase matches the contract.
+
+WORKS OFFLINE
+The app requests no permissions at all, not even internet access: every calculation happens on the phone, also in flight mode or with no signal. No sign-up, no ads, no data sent anywhere.
+
+SHARE THE RESULT
+One tap sends the calculation to the tenant, the landlord or the property manager, using Android's share sheet.
+
+A NOTE
+The percentage to apply depends on your contract: check its clauses before sending the update. The app is not affiliated with ISTAT or any other public body; the indices are published by ISTAT on istat.it.
+
+FREE SOFTWARE
+The source code is released under the GPL-3.0-or-later licence. The web version of this tool, with a guide in Italian, is at calcolatorigratis.com.

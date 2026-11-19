@@ -1,0 +1,560 @@
+/* ========================================
+   CALCOLATORE RIVALUTAZIONE ISTAT AFFITTO
+   ======================================== */
+
+.calc-istat-affitto {
+    --istat-primary: #4A90E2;
+    --istat-primary-dark: #357ABD;
+    --istat-accent: #00D4FF;
+    --istat-success: #10B981;
+    --istat-warning: #F59E0B;
+    --istat-error: #EF4444;
+    --istat-bg: #F8FAFC;
+    --istat-surface: #FFFFFF;
+    --istat-border: #E2E8F0;
+    --istat-text: #1E293B;
+    --istat-text-muted: #64748B;
+    --istat-radius: 16px;
+    --istat-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+    font-family: 'King', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--istat-bg);
+    border-radius: var(--istat-radius);
+    padding: 2rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.calc-istat-affitto__header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.calc-istat-affitto__icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1rem;
+    background: linear-gradient(135deg, var(--istat-primary) 0%, var(--istat-accent) 100%);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(74, 144, 226, 0.3);
+}
+
+.calc-istat-affitto__icon svg {
+    width: 36px;
+    height: 36px;
+    color: white;
+}
+
+.calc-istat-affitto__subtitle {
+    color: var(--istat-text-muted);
+    font-size: 1rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Form Sections */
+.calc-istat-affitto__section {
+    background: var(--istat-surface);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--istat-border);
+}
+
+.calc-istat-affitto__section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--istat-text);
+    margin: 0 0 1.25rem;
+    font-family: 'Technor', sans-serif;
+}
+
+.calc-istat-affitto__section-num {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, var(--istat-primary) 0%, var(--istat-accent) 100%);
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+/* Form Fields */
+.calc-istat-affitto__field {
+    margin-bottom: 1.25rem;
+}
+
+.calc-istat-affitto__field:last-child {
+    margin-bottom: 0;
+}
+
+.calc-istat-affitto__field label {
+    display: block;
+    font-weight: 600;
+    color: var(--istat-text);
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+}
+
+.calc-istat-affitto__input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.calc-istat-affitto__currency {
+    position: absolute;
+    left: 1rem;
+    color: var(--istat-text-muted);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.calc-istat-affitto__input-wrap input {
+    padding-left: 2.5rem;
+}
+
+.calc-istat-affitto input[type="number"],
+.calc-istat-affitto select {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--istat-border);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--istat-text);
+    background: var(--istat-surface);
+    transition: all 0.2s ease;
+    -moz-appearance: textfield;
+}
+
+.calc-istat-affitto input[type="number"]::-webkit-outer-spin-button,
+.calc-istat-affitto input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.calc-istat-affitto input:focus,
+.calc-istat-affitto select:focus {
+    outline: none;
+    border-color: var(--istat-primary);
+    box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.15);
+}
+
+.calc-istat-affitto select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 18px;
+    padding-right: 2.5rem;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.calc-istat-affitto__hint {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--istat-text-muted);
+    line-height: 1.4;
+}
+
+.calc-istat-affitto__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.calc-istat-affitto__field--half {
+    margin-bottom: 0;
+}
+
+/* Info Box */
+.calc-istat-affitto__info-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.08) 0%, rgba(0, 212, 255, 0.05) 100%);
+    border-radius: 10px;
+    margin-top: 1rem;
+    border: 1px solid rgba(74, 144, 226, 0.2);
+}
+
+.calc-istat-affitto__info-box svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--istat-primary);
+}
+
+.calc-istat-affitto__info-box span {
+    font-size: 0.875rem;
+    color: var(--istat-text-muted);
+    line-height: 1.5;
+}
+
+/* Advanced Section */
+.calc-istat-affitto__section--advanced {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.calc-istat-affitto__toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: var(--istat-surface);
+    border: 1px solid var(--istat-border);
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--istat-text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.calc-istat-affitto__toggle:hover {
+    background: #F1F5F9;
+}
+
+.calc-istat-affitto__toggle svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+}
+
+.calc-istat-affitto__toggle.active svg {
+    transform: rotate(180deg);
+}
+
+.calc-istat-affitto__advanced-content {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background: var(--istat-surface);
+    border: 1px solid var(--istat-border);
+    border-radius: 10px;
+}
+
+/* Action Buttons */
+.calc-istat-affitto__actions {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.calc-istat-affitto__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 1rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Technor', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.calc-istat-affitto__btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.calc-istat-affitto__btn--primary {
+    background: linear-gradient(135deg, var(--istat-primary) 0%, var(--istat-primary-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 14px rgba(74, 144, 226, 0.35);
+}
+
+.calc-istat-affitto__btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.45);
+}
+
+.calc-istat-affitto__btn--primary:active {
+    transform: translateY(0);
+}
+
+.calc-istat-affitto__btn--secondary {
+    background: var(--istat-surface);
+    color: var(--istat-text-muted);
+    border: 2px solid var(--istat-border);
+}
+
+.calc-istat-affitto__btn--secondary:hover {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+}
+
+/* Results */
+.calc-istat-affitto__result {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: var(--istat-surface);
+    border-radius: var(--istat-radius);
+    border: 2px solid var(--istat-success);
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.15);
+}
+
+.calc-istat-affitto__result-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--istat-border);
+}
+
+.calc-istat-affitto__result-header svg {
+    width: 28px;
+    height: 28px;
+    color: var(--istat-success);
+}
+
+.calc-istat-affitto__result-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--istat-text);
+    margin: 0;
+    font-family: 'Technor', sans-serif;
+}
+
+.calc-istat-affitto__result-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.calc-istat-affitto__result-card {
+    background: var(--istat-bg);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.calc-istat-affitto__result-card--main {
+    background: linear-gradient(135deg, var(--istat-primary) 0%, var(--istat-accent) 100%);
+    grid-column: 1 / -1;
+}
+
+.calc-istat-affitto__result-card--main .calc-istat-affitto__result-label,
+.calc-istat-affitto__result-card--main .calc-istat-affitto__result-value {
+    color: white;
+}
+
+.calc-istat-affitto__result-label {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--istat-text-muted);
+    margin-bottom: 0.375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.calc-istat-affitto__result-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--istat-text);
+    font-family: 'Technor', sans-serif;
+}
+
+.calc-istat-affitto__result-card--main .calc-istat-affitto__result-value {
+    font-size: 2.25rem;
+}
+
+.calc-istat-affitto__result-value--accent {
+    color: var(--istat-success);
+}
+
+/* Details Table */
+.calc-istat-affitto__result-details {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--istat-border);
+}
+
+.calc-istat-affitto__result-details h4 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--istat-text);
+    margin: 0 0 1rem;
+    font-family: 'Technor', sans-serif;
+}
+
+.calc-istat-affitto__table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.calc-istat-affitto__table td {
+    padding: 0.75rem 0;
+    font-size: 0.9375rem;
+    border-bottom: 1px solid var(--istat-border);
+}
+
+.calc-istat-affitto__table td:first-child {
+    color: var(--istat-text-muted);
+}
+
+.calc-istat-affitto__table td:last-child {
+    text-align: right;
+    font-weight: 600;
+    color: var(--istat-text);
+}
+
+.calc-istat-affitto__table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Disclaimer */
+.calc-istat-affitto__disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(245, 158, 11, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.calc-istat-affitto__disclaimer svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--istat-warning);
+}
+
+.calc-istat-affitto__disclaimer p {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: #92400E;
+    line-height: 1.5;
+}
+
+.calc-istat-affitto__disclaimer a {
+    color: var(--istat-primary);
+    text-decoration: underline;
+}
+
+/* Error */
+.calc-istat-affitto__error {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.calc-istat-affitto__error svg {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    color: var(--istat-error);
+}
+
+.calc-istat-affitto__error span {
+    font-size: 0.9375rem;
+    color: #991B1B;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .calc-istat-affitto {
+    --istat-bg: #1a1f2e;
+    --istat-surface: #1e2330;
+    --istat-border: #2d3445;
+    --istat-text: #e2e8f0;
+    --istat-text-muted: #94a3b8;
+}
+
+[data-theme="dark"] .calc-istat-affitto select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .calc-istat-affitto__toggle:hover {
+    background: #252a3a;
+}
+
+[data-theme="dark"] .calc-istat-affitto__btn--secondary {
+    background: #252a3a;
+    border-color: var(--istat-border);
+    color: var(--istat-text);
+}
+
+[data-theme="dark"] .calc-istat-affitto__btn--secondary:hover {
+    background: #2d3445;
+}
+
+[data-theme="dark"] .calc-istat-affitto__disclaimer {
+    background: rgba(245, 158, 11, 0.08);
+}
+
+[data-theme="dark"] .calc-istat-affitto__disclaimer p {
+    color: #FCD34D;
+}
+
+[data-theme="dark"] .calc-istat-affitto__error {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+[data-theme="dark"] .calc-istat-affitto__error span {
+    color: #FCA5A5;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .calc-istat-affitto {
+        padding: 1.25rem;
+        border-radius: 12px;
+    }
+
+    .calc-istat-affitto__row {
+        grid-template-columns: 1fr;
+    }
+
+    .calc-istat-affitto__field--half {
+        margin-bottom: 1.25rem;
+    }
+
+    .calc-istat-affitto__actions {
+        grid-template-columns: 1fr;
+    }
+
+    .calc-istat-affitto__result-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .calc-istat-affitto__result-card--main {
+        grid-column: auto;
+    }
+
+    .calc-istat-affitto__result-value {
+        font-size: 1.5rem;
+    }
+
+    .calc-istat-affitto__result-card--main .calc-istat-affitto__result-value {
+        font-size: 2rem;
+    }
+}

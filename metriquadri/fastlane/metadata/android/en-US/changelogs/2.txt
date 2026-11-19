@@ -1,0 +1,1 @@
+Areas with a zero or negative length or width are left out of the total. An extra empty area no longer appears at startup. Removed the "Esporta CSV" (export CSV) button, which did not work inside the app: share the result with "Condividi risultato" instead.

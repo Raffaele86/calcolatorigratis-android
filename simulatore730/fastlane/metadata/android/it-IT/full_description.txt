@@ -1,0 +1,28 @@
+Simulatore 730 ti fa stimare, prima di presentare la dichiarazione, se dal modello 730/2026 (redditi 2025) avrai un rimborso IRPEF o un saldo da versare.
+
+COME FUNZIONA
+Inserisci il reddito da lavoro dipendente, gli altri redditi e l'IRPEF già trattenuta dal sostituto d'imposta, che trovi nella Certificazione Unica. Poi aggiungi le spese che porti in detrazione. L'app calcola l'IRPEF lorda con gli scaglioni 2025 (23% fino a 28.000 euro, 35% fino a 50.000, 43% oltre), sottrae le detrazioni e confronta l'imposta netta con quella già trattenuta.
+
+COSA CONSIDERA
+• detrazione per lavoro dipendente, con la maggiorazione di 65 euro fra 25.000 e 35.000 euro di reddito
+• ulteriore detrazione per i dipendenti fra 20.000 e 40.000 euro (legge di bilancio 2025)
+• spese mediche al 19% oltre la franchigia di 129,11 euro
+• interessi del mutuo per la prima casa al 19%, fino a 4.000 euro
+• ristrutturazioni (spese 2025): 36%, o 50% per l'abitazione principale, su massimo 96.000 euro in 10 rate
+• bonus mobili al 50% su massimo 5.000 euro, in 10 rate
+• assicurazioni vita e infortuni al 19%, fino a 530 euro
+• erogazioni liberali al 26%
+• coniuge a carico e figli a carico dai 21 ai 29 anni o con disabilità
+Ogni detrazione compare nel dettaglio del risultato, voce per voce.
+
+FUNZIONA SENZA CONNESSIONE
+L'app non chiede nessun permesso, nemmeno l'accesso a internet: i calcoli avvengono sul telefono, anche in aereo o dove non c'è campo. Niente registrazione, niente pubblicità, nessun dato inviato.
+
+CONDIVIDI IL RISULTATO
+Con un tocco mandi la stima via messaggio o email, con la condivisione di Android.
+
+COSA NON FA
+È una stima per chi ha redditi da lavoro dipendente. Non calcola le addizionali regionali e comunali, le detrazioni per i redditi da pensione, il trattamento integrativo, la somma esente per i redditi fino a 20.000 euro, né i limiti alle detrazioni previsti per i redditi più alti. Non sostituisce il 730 precompilato dell'Agenzia delle Entrate né l'assistenza di un CAF. L'app non è collegata all'Agenzia delle Entrate né ad altri enti pubblici.
+
+SOFTWARE LIBERO
+Il codice sorgente è pubblicato con licenza GPL-3.0 o successiva. La versione web dello strumento, con la guida, è su calcolatorigratis.com.

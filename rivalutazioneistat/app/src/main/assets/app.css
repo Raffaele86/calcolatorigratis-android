@@ -1,0 +1,5587 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* ---- CSS del tema calc3-quotidiano (stessa cascata del sito) ---- */
+/* ============================================================
+   IL QUOTIDIANO — foundations
+   Una sola famiglia: Newsreader (variable, opsz, italic).
+   ============================================================ */
+
+:root {
+  /* === inchiostro & carta === */
+  --ink:        #0e0d0c;
+  --ink-soft:   #2b2724;
+  --ink-muted:  #6b645a;
+  --ink-faint:  #a09a8b;
+
+  --paper:      #f5efe1;
+  --paper-bright:#fbf6e9;
+  --paper-shade: #ebe3d0;
+
+  /* === unico accento === */
+  --rosso:      #b22320;
+  --rosso-deep: #8a1916;
+  --rosso-tint: #f3d9d4;
+
+  /* === regole di stampa === */
+  --rule-hair:    1px;
+  --rule-thin:    1.5px;
+  --rule-bold:    3px;
+  --rule-black:   8px;
+
+  /* === famiglia tipografica === */
+  --font: "Newsreader", "Newsreader-fb-g", "Newsreader-fb-d", "Charter", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --font-mono: "Courier New", ui-monospace, Menlo, monospace;
+
+  /* === scala tipografica (terminologia da giornalismo) === */
+  --t-titolone:   clamp(3rem, 6vw, 5.4rem);
+  --t-titolo:     clamp(2rem, 3.5vw, 3rem);
+  --t-occhiello:  0.78rem;
+  --t-sommario:   clamp(1.1rem, 1.4vw, 1.3rem);
+  --t-corpo:      1.0625rem;
+  --t-corpo-sm:   0.9375rem;
+  --t-didascalia: 0.78rem;
+  --t-meta:       0.72rem;
+
+  /* === spaziatura tipografica === */
+  --col-gap:        2rem;                            /* gutter principale tra colonne */
+  --col-gap-tight:  1.2rem;
+  --col-gap-wide:   2.6rem;
+  --row-rhythm:     1.6;
+
+  /* === ritmo verticale tra sezioni (chiave per non sembrare denso) === */
+  --section-rhythm: clamp(40px, 5vw, 72px);          /* padding/margin tra blocchi */
+  --section-tight:  clamp(28px, 3.5vw, 48px);
+
+  --col-width:    18rem;
+  --paper-max:    1280px;
+}
+
+/* === DARK (notturno: inchiostro chiaro su carta scura, retro pressa) === */
+:root[data-theme="dark"] {
+  --ink:         #f1ead9;
+  --ink-soft:    #d8d0bf;
+  --ink-muted:   #9a9382;
+  --ink-faint:   #5a5448;
+  --paper:       #15140f;
+  --paper-bright:#1d1c15;
+  --paper-shade: #211f17;
+  --rosso:       #d63e3a;
+  --rosso-deep:  #b22320;
+  --rosso-tint:  #3a1614;
+}
+/* Removed: site is light-first, dark only via explicit toggle on <html data-theme="dark"> */
+
+/* ============================================================
+   Compatibilità --calc3-* (legacy)
+   I calcolatori e descrizioni hanno _custom_css salvato nel DB
+   che usa var(--calc3-*) definite dal parent (style-core.css).
+   Il child fa dequeue degli stili visivi del parent → le var
+   spariscono → i calcolatori vanno a renderizzare con colori
+   sballati. Replichiamo qui le var in modo identico al parent
+   così i calcolatori restano visivamente uguali.
+   ============================================================ */
+
+:root {
+  /* Font system */
+  --calc3-font-heading: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --calc3-font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --calc3-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+
+  /* Colori base (fallback HEX) */
+  --calc3-color-base: #7BA3D4;
+  --calc3-color-surface: #F8F9FA;
+  --calc3-color-surface-alt: #F1F3F5;
+  --calc3-color-brand: #2B5A8A;
+  --calc3-color-brand-hover: #1f4368;
+  --calc3-color-accent: #D4A37B;
+  --calc3-color-success: #4CAF50;
+  --calc3-color-warning: #FFC107;
+  --calc3-color-warning-hover: #d6a006;
+  --calc3-color-error: #E53935;
+  --calc3-color-danger: #E53935;
+
+  /* Testo */
+  --calc3-text-color: #1a1a1a;
+  --calc3-text-color-inverse: #ffffff;
+  --calc3-text-muted: #5a6a7a;
+
+  /* Shadow */
+  --calc3-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --calc3-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+  --calc3-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
+
+  /* Spacing */
+  --calc3-spacing-xs: 0.5rem;
+  --calc3-spacing-sm: 1rem;
+  --calc3-spacing-md: 1.5rem;
+  --calc3-spacing-lg: 2rem;
+  --calc3-spacing-xl: 3rem;
+  --calc3-spacing-2xl: 4rem;
+  --calc3-spacing-3xl: 6rem;
+
+  /* Padding container */
+  --calc3-padding-horizontal-desktop: 10%;
+  --calc3-padding-horizontal-mobile: 4%;
+  --calc3-container-max: 90em;
+  --calc3-container-calculator: 42em;
+
+  /* Radius */
+  --calc3-radius-sm: 4px;
+  --calc3-radius-md: 8px;
+  --calc3-radius-lg: 16px;
+  --calc3-radius-xl: 24px;
+}
+
+/* OKLCH relative colors (Chrome 119+, Safari 16.4+, Firefox 128+) */
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --calc3-color-base: oklch(70% 0.15 250);
+    --calc3-color-surface: oklch(from var(--calc3-color-base) calc(l + 0.25) calc(c - 0.08) h);
+    --calc3-color-surface-alt: oklch(from var(--calc3-color-base) calc(l + 0.15) calc(c - 0.05) h);
+    --calc3-color-brand: oklch(from var(--calc3-color-base) calc(l - 0.25) calc(c + 0.05) h);
+    --calc3-color-brand-hover: oklch(from var(--calc3-color-base) calc(l - 0.35) calc(c + 0.05) h);
+    --calc3-color-accent: oklch(from var(--calc3-color-base) l c calc(h + 180));
+    --calc3-color-success: oklch(65% 0.15 145);
+    --calc3-color-warning: oklch(75% 0.15 85);
+    --calc3-color-warning-hover: oklch(65% 0.15 85);
+    --calc3-color-error: oklch(60% 0.2 25);
+    --calc3-color-danger: oklch(60% 0.2 25);
+    --calc3-text-muted: oklch(from var(--calc3-color-base) calc(l - 0.3) 0.05 h);
+    --calc3-shadow-sm: 0 2px 4px oklch(from var(--calc3-color-base) calc(l - 0.5) 0 h / 0.1);
+    --calc3-shadow-md: 0 4px 12px oklch(from var(--calc3-color-base) calc(l - 0.5) 0 h / 0.15);
+    --calc3-shadow-lg: 0 8px 24px oklch(from var(--calc3-color-base) calc(l - 0.5) 0 h / 0.2);
+  }
+}
+/* cache-bust 2026-04-26 */
+
+/* ============================================================
+   BASE — reset minimo, regole tipografiche editoriali
+   Tutto serif, niente sans.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--t-corpo);
+  line-height: var(--row-rhythm);
+  /* old-style figures: i numeri scendono e salgono come lettere */
+  font-feature-settings: "kern", "liga", "onum";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img, svg { max-width: 100%; height: auto; display: block; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+a:hover { color: var(--rosso); }
+button { font-family: inherit; cursor: pointer; }
+
+/* TITOLONE — deck principale */
+.t-titolone {
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: var(--t-titolone);
+  font-variation-settings: "opsz" 72;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* TITOLO — h1 sezione */
+.t-titolo {
+  font-weight: 700;
+  font-size: var(--t-titolo);
+  font-variation-settings: "opsz" 36;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* OCCHIELLO — eyebrow tutto maiuscolo, spaziato */
+.t-occhiello {
+  font-size: var(--t-occhiello);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rosso);
+  font-variant-numeric: lining-nums;
+  display: inline-block;
+}
+.t-occhiello.with-rule {
+  border-top: var(--rule-bold) solid var(--ink);
+  padding-top: 0.55rem;
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+/* SOMMARIO — italico */
+.t-sommario {
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--t-sommario);
+  font-variation-settings: "opsz" 24;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin: 0.6rem 0 0 0;
+  text-wrap: pretty;
+}
+
+/* CORPO — testo lungo, giustificato */
+.t-corpo {
+  font-size: var(--t-corpo);
+  line-height: var(--row-rhythm);
+  font-variation-settings: "opsz" 16;
+  color: var(--ink-soft);
+  margin: 0;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  text-align: justify;
+  text-wrap: pretty;
+}
+.t-corpo p + p { text-indent: 1.2em; margin: 0; }
+.t-corpo p:first-of-type { text-indent: 0; }
+
+/* DROP CAP — la lettera enorme */
+.dropcap::first-letter,
+.t-corpo.dropcap p:first-of-type::first-letter,
+.article-body.dropcap p:first-of-type::first-letter {
+  font-size: 4.6em;
+  font-weight: 800;
+  float: left;
+  line-height: 0.85;
+  margin: 0.05em 0.08em -0.1em 0;
+  font-variation-settings: "opsz" 72;
+  color: var(--ink);
+}
+
+/* DIDASCALIA */
+.t-didascalia {
+  font-size: var(--t-didascalia);
+  font-style: italic;
+  color: var(--ink-muted);
+  line-height: 1.4;
+  border-top: var(--rule-hair) solid var(--ink);
+  padding-top: 0.4rem;
+  margin: 0.5rem 0 0;
+}
+
+/* META — timestamp, edizione, autore */
+.t-meta {
+  font-size: var(--t-meta);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  font-variant-numeric: lining-nums;
+}
+
+.tabular { font-variant-numeric: tabular-nums lining-nums; }
+
+/* === regole orizzontali === */
+.rule-hair  { border: 0; border-top: var(--rule-hair)  solid var(--ink); margin: 1rem 0; }
+.rule-thin  { border: 0; border-top: var(--rule-thin)  solid var(--ink); margin: 1rem 0; }
+.rule-bold  { border: 0; border-top: var(--rule-bold)  solid var(--ink); margin: 1rem 0; }
+.rule-black { border: 0; border-top: var(--rule-black) solid var(--ink); margin: 1rem 0; }
+.rule-double {
+  border: 0;
+  border-top: var(--rule-thin) solid var(--ink);
+  border-bottom: var(--rule-thin) solid var(--ink);
+  height: 6px;
+  margin: 1rem 0;
+}
+
+/* === paper layout === */
+.paper { max-width: var(--paper-max); margin: 0 auto; padding: 0 2rem; }
+.cols-5 { display: grid; grid-template-columns: repeat(5, 1fr); column-gap: var(--col-gap); }
+.cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--col-gap); }
+.cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--col-gap); }
+.cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: var(--col-gap); }
+.col-rule { border-left: var(--rule-hair) solid var(--ink); padding-left: var(--col-gap); }
+
+@media (max-width: 1000px) {
+  .paper { padding: 0 1.5rem; }
+  .cols-5 { grid-template-columns: 1fr 1fr; }
+  .cols-4, .cols-3 { grid-template-columns: 1fr 1fr; }
+  .cols-2 { grid-template-columns: 1fr; }
+  .col-rule {
+    border-left: 0;
+    padding-left: 0;
+    border-top: var(--rule-hair) solid var(--ink);
+    padding-top: 1.25rem;
+    margin-top: 1.25rem;
+  }
+}
+@media (max-width: 600px) {
+  .paper { padding: 0 1.25rem; }
+  .cols-5, .cols-4, .cols-3 { grid-template-columns: 1fr; }
+}
+
+/* === skip link === */
+.skip-link {
+  position: absolute; top: -60px; left: 8px;
+  background: var(--ink); color: var(--paper);
+  padding: 8px 14px; z-index: 1000;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+.skip-link:focus { top: 8px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   calc3-tokens-restyle.css — Token ADDITIVI per il restyle quotidiano
+   Dipende da: tokens.css (già nel child theme) che definisce
+     --ink, --paper, --rosso, --rule-*, --t-*, --font, --paper-max,
+     --calc3-spacing-*, --calc3-shadow-md/lg (soft blur), ecc.
+   Qui aggiungo SOLO quello che manca + ribattezzo le shadow neo-brutalist
+   per non sovrascrivere quelle soft già usate dai calcolatori esistenti.
+   ═══════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ─── Shadow neo-brutalist (hard offset, no blur) ─── */
+  /* NON sovrascrive --calc3-shadow-md/lg del child (che sono soft blur) */
+  --calc3-shadow-brutal-md: 4px 4px 0 var(--ink);
+  --calc3-shadow-brutal-lg: 6px 6px 0 var(--ink);
+
+  /* ─── Gauge zones (result panel) ─── */
+  --calc3-gauge-zone-low:  oklch(0.78 0.15 95);
+  --calc3-gauge-zone-mid:  oklch(0.65 0.18 145);
+  --calc3-gauge-zone-high: oklch(0.58 0.22 25);
+
+  /* ─── Scrim (mobile header drawer + cookie banner) ─── */
+  --calc3-scrim-light: rgba(14, 13, 12, 0.5);
+  --calc3-scrim-dark:  rgba(21, 20, 15, 0.7);
+
+  /* ─── Touch target (WCAG 2.5.5 + Material guidelines) ─── */
+  --calc3-touch-target: 48px;
+
+  /* ─── Callout (editorial widget) ─── */
+  --callout-info:    var(--ink);
+  --callout-warning: var(--rosso);
+  --callout-tip:     var(--rosso-deep);
+
+  /* ─── Container calculator (alias coerente col namespace --calc3-*) ─── */
+  /* (--calc3-container-calculator già definito nel child) */
+}
+
+/* Dark mode override per scrim (se serve più contrasto) */
+:root[data-theme="dark"] {
+  /* I gauge zones in dark restano OK; lo scrim invece può rimanere uguale */
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   calc3-page-fixes.css — Fix layout single-calculator + related
+   Risolve problemi preesistenti del child theme calc3-quotidiano:
+   1) container main edge-to-edge → wrapper newspaper
+   2) social share icons (telegram fallback)
+   3) sezione calcolatori correlati senza grid/padding
+   ═══════════════════════════════════════════════════════════════════ */
+
+
+/* ─── 0. PREVENZIONE OVERFLOW ORIZZONTALE GLOBALE ─── */
+/* Cintura di sicurezza per AdSense ins/iframe e wrapper che si autocalcolano
+   con width fissa basata su viewport pre-rotation o pre-resize. */
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+ins.adsbygoogle,
+.adsbygoogle,
+.calc3-ad-slot,
+.calc3-ad-slot ins,
+.calc3-ad-slot iframe,
+[id^="aswift_"][id$="_host"],
+[id^="aswift_"][id$="_host"] > iframe,
+[id^="aswift_"][id$="_anchor"] {
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* Tabelle wide non collidono con viewport */
+table {
+  max-width: 100%;
+  display: block;
+  overflow-x: auto;
+}
+
+/* WP standard screen-reader-text utility (ripristinato per child theme) */
+.screen-reader-text {
+  border: 0 !important;
+  clip: rect(1px, 1px, 1px, 1px) !important;
+  -webkit-clip-path: inset(50%) !important;
+  clip-path: inset(50%) !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  position: absolute !important;
+  width: 1px !important;
+  word-wrap: normal !important;
+}
+
+
+/* ─── 1. CONTAINER NEWSPAPER (main.site-main + content wrappers) ─── */
+
+main.site-main {
+  max-width: min(100vw, var(--paper-max));
+  margin-inline: auto;
+  padding-inline: var(--calc3-spacing-md);
+  padding-block: var(--calc3-spacing-xl);
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+/* Wrapper interni: si conformano sempre al main, non si estendono */
+.calc3-main,
+.calc3-container,
+.calc3-calculator-page,
+.calc3-quick-answer,
+.calc3-calculator-container,
+.calc3-calculator-main-content,
+.calc3-ad-slot,
+.calc3-content-block,
+.calc3-related-calculators {
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Calculator interno: il custom HTML del calcolatore può avere min-width o
+   intrinsic content che eccede mobile. Forziamo wrap orizzontale. */
+#vintage-scientific-calculator-app-container,
+.vsc-calculator-vintage-container,
+.calc3-calculator-block,
+.calc3-calculator-main {
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+/* Il custom_css di ogni calcolatore può avere min-width: 300px su .calculator/
+   .results in flex side-by-side. Su mobile l'override min-width:100% del custom
+   CSS non basta se il flex container non wrappa. Forziamo wrap + max-width sui
+   children per evitare overflow orizzontale interno. */
+@media (max-width: 767px) {
+  #vintage-scientific-calculator-app-container .container,
+  #vintage-scientific-calculator-app-container [class*="-container"],
+  .vsc-calculator-vintage-container .container,
+  .vsc-calculator-vintage-container [class*="-container"] {
+    flex-wrap: wrap !important;
+    flex-direction: column !important;
+  }
+
+  #vintage-scientific-calculator-app-container .calculator,
+  #vintage-scientific-calculator-app-container .results,
+  #vintage-scientific-calculator-app-container aside,
+  .vsc-calculator-vintage-container .calculator,
+  .vsc-calculator-vintage-container .results,
+  .vsc-calculator-vintage-container aside {
+    max-width: 100% !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-basis: 100% !important;
+  }
+}
+
+@media (min-width: 768px) {
+  main.site-main {
+    padding-inline: var(--calc3-spacing-xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  main.site-main {
+    padding-inline: var(--calc3-spacing-2xl);
+  }
+}
+
+/* Breadcrumb spacing + rule separator */
+.calc3-breadcrumb {
+  margin-bottom: var(--calc3-spacing-md);
+  padding-block: var(--calc3-spacing-sm);
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.calc3-breadcrumb__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--calc3-spacing-xs);
+}
+
+.calc3-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.calc3-breadcrumb__item:not(:last-child)::after {
+  content: '/';
+  margin-inline-start: var(--calc3-spacing-xs);
+  color: var(--ink-faint);
+}
+
+.calc3-breadcrumb__item a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.calc3-breadcrumb__item a:hover,
+.calc3-breadcrumb__item a:focus-visible {
+  color: var(--rosso);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+
+/* ─── 2. TELEGRAM ICON FALLBACK (se font non carica il glifo) ─── */
+/* Se l'utente vede ancora un cerchio vuoto, mostriamo "TG" testuale */
+
+.calc3-share-btn--telegram {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.65rem;
+  letter-spacing: 0;
+}
+
+.calc3-share-btn--telegram i.fab::before {
+  font-family: 'Font Awesome 6 Brands', 'Font Awesome 5 Brands', sans-serif;
+  content: '\f3fe'; /* fa-telegram codepoint */
+}
+
+/* Se la font-family non risolve, fallback Unicode plane char */
+@supports not (font-family: 'Font Awesome 6 Brands') {
+  .calc3-share-btn--telegram i.fab::before {
+    font-family: var(--font-mono);
+    content: 'TG';
+    font-weight: 700;
+  }
+}
+
+
+/* ─── 3. SHARE BUTTONS spacing + size ─── */
+
+.calc3-article-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--calc3-spacing-sm);
+  align-items: center;
+  padding-block: var(--calc3-spacing-md);
+  margin-block: var(--calc3-spacing-lg);
+  border-top: var(--rule-hair) solid var(--ink-faint);
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+}
+
+.calc3-article-share::before {
+  content: 'Condividi';
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+  margin-inline-end: var(--calc3-spacing-sm);
+}
+
+/* Mobile: label "Condividi" su riga propria sopra, le 5 icone restano
+   allineate su un'unica riga sotto */
+@media (max-width: 480px) {
+  .calc3-article-share {
+    gap: var(--calc3-spacing-xs);
+  }
+  .calc3-article-share::before {
+    flex-basis: 100%;
+    margin-inline-end: 0;
+    margin-bottom: var(--calc3-spacing-xs);
+  }
+}
+
+.calc3-share-btn {
+  width: var(--calc3-touch-target);
+  height: var(--calc3-touch-target);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: var(--rule-thin) solid var(--ink);
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.08s ease, color 0.08s ease;
+}
+
+.calc3-share-btn:focus-visible {
+  outline: var(--rule-thin) solid var(--rosso);
+  outline-offset: 3px;
+}
+
+/* ─── Hover: colore brand del social ─── */
+.calc3-share-btn--facebook:hover,
+.calc3-share-btn--facebook:focus-visible {
+  background: #1877F2;
+  border-color: #1877F2;
+  color: #fff;
+  outline: none;
+}
+
+.calc3-share-btn--twitter:hover,
+.calc3-share-btn--twitter:focus-visible {
+  background: #1DA1F2;
+  border-color: #1DA1F2;
+  color: #fff;
+  outline: none;
+}
+
+.calc3-share-btn--whatsapp:hover,
+.calc3-share-btn--whatsapp:focus-visible {
+  background: #25D366;
+  border-color: #25D366;
+  color: #fff;
+  outline: none;
+}
+
+.calc3-share-btn--telegram:hover,
+.calc3-share-btn--telegram:focus-visible {
+  background: #229ED9;
+  border-color: #229ED9;
+  color: #fff;
+  outline: none;
+}
+
+.calc3-share-btn--copy:hover,
+.calc3-share-btn--copy:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  outline: none;
+}
+
+
+/* ─── 3b. COOKIE BANNER IUBENDA: slim bottom-sheet su mobile ─── */
+/* L'integrazione iubenda di default occupa top:0/bottom:0 → full-screen mobile.
+   Override per limitare altezza al 70vh, scroll interno, bottom-sheet snello. */
+
+@media (max-width: 767px) {
+  #iubenda-cs-banner.iubenda-cs-bottom,
+  #iubenda-cs-banner {
+    top: auto !important;
+    bottom: 0 !important;
+    inset-block-start: auto !important;
+    inset-block-end: 0 !important;
+    height: auto !important;
+    max-height: 70vh !important;
+    overflow-y: auto !important;
+    border-top: var(--rule-bold, 3px) solid var(--ink, #0e0d0c);
+    box-shadow: 0 -4px 0 var(--ink, #0e0d0c);
+    background: var(--paper, #f5efe1);
+  }
+
+  #iubenda-cs-banner .iubenda-cs-container,
+  #iubenda-cs-banner .iubenda-cs-content,
+  #iubenda-cs-banner .iubenda-cs-rationale,
+  #iubenda-cs-banner .iubenda-banner-content {
+    max-height: none !important;
+    height: auto !important;
+    padding: var(--calc3-spacing-md, 1.2rem) !important;
+  }
+
+  /* Tutti i bottoni del banner (Accetta/Rifiuta/Personalizza) ≥ 48px touch */
+  #iubenda-cs-banner button,
+  #iubenda-cs-banner .iubenda-cs-btn-container button,
+  #iubenda-cs-banner [class*="iubenda-cs-accept"],
+  #iubenda-cs-banner [class*="iubenda-cs-reject"],
+  #iubenda-cs-banner [class*="iubenda-cs-customize"] {
+    min-height: var(--calc3-touch-target, 48px) !important;
+    padding-block: 0.75rem !important;
+  }
+
+  /* Bottoni in colonna su narrow mobile */
+  #iubenda-cs-banner .iubenda-cs-buttons,
+  #iubenda-cs-banner .iubenda-cs-btn-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: var(--calc3-spacing-xs, 0.4rem) !important;
+    padding: var(--calc3-spacing-sm, 0.8rem) var(--calc3-spacing-md, 1.2rem) !important;
+    background: var(--paper, #f5efe1);
+    border-top: var(--rule-hair, 1px) solid var(--ink-faint, #9a9382);
+    position: sticky;
+    bottom: 0;
+  }
+
+  /* Riduci dimensione testo body per accomodare maggior contenuto */
+  #iubenda-cs-banner .iub-p,
+  #iubenda-cs-banner #iubenda-cs-paragraph,
+  #iubenda-cs-banner .iubenda-banner-content p {
+    font-size: 0.875rem !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Close button (X) touch ≥ 48px */
+  #iubenda-cs-banner .iubenda-cs-close-btn {
+    min-width: var(--calc3-touch-target, 48px) !important;
+    min-height: var(--calc3-touch-target, 48px) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+}
+
+
+/* ─── 5b. GAUGE BMI — restyle editoriale brutalist ─── */
+/* Il SVG gauge del calcolatore usa un linearGradient con CSS vars
+   --colore-gauge-sinistra/destra. Le re-mappo sui token quotidiano. */
+
+:root {
+  --colore-gauge-sinistra: var(--calc3-gauge-zone-low);
+  --colore-gauge-destra:   var(--calc3-gauge-zone-high);
+}
+
+/* Container gauge — paper-shade bg + border editoriale */
+.gauge-container {
+  padding: var(--calc3-spacing-md) var(--calc3-spacing-sm);
+  background: var(--paper-shade);
+  border-top: var(--rule-thin) solid var(--ink);
+  border-bottom: var(--rule-thin) solid var(--ink);
+  margin-block: var(--calc3-spacing-sm);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Arco principale gauge: stroke spessa brutalist */
+.gauge-container svg.gauge > path[stroke*="gradient"],
+.gauge-container svg.gauge > path[stroke^="url"] {
+  stroke-width: 8;
+  stroke-linecap: butt;
+}
+
+/* Centrocirchio: ink invece di grigio */
+.gauge-container svg.gauge > circle[fill="#333"],
+.gauge-container svg.gauge > circle[fill="rgb(51, 51, 51)"] {
+  fill: var(--ink);
+}
+
+/* Needle originale: nascosta dal JS calc3-gauge-marker.js (display:none inline).
+   Fallback: se il JS non gira, la needle resta visibile ma stilizzata ink. */
+.gauge-container svg.gauge > line#gaugeNeedle,
+.gauge-container svg.gauge > line[id*="needle" i] {
+  stroke: var(--ink);
+  stroke-width: 3;
+  fill: var(--ink);
+}
+
+/* Marker BMI sull'arco (aggiunto da JS calc3-gauge-marker.js, stile OD) */
+.gauge-container svg.gauge > #bmiMarker {
+  transition: transform 0.3s ease-out;
+}
+
+/* Bmi-value-gauge display testuale */
+#bmiValueGauge.bmi-value-gauge {
+  font-family: var(--font);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper-bright);
+  border: var(--rule-thin) solid var(--ink);
+  padding: var(--calc3-spacing-xs) var(--calc3-spacing-sm);
+  display: inline-block;
+  border-radius: 0;
+}
+
+
+/* ─── 5. CALCULATOR WRAPPER — stile newspaper card (Step 2e) ─── */
+/* Wrappa il rendering esistente del calcolatore (intoccato per non rompere
+   il JS interno) con un container editoriale: border-top bold + paper-bright
+   bg + spacing. */
+
+.calc3-calculator-main {
+  background: var(--paper-bright);
+  border-top: var(--rule-bold) solid var(--ink);
+  border-bottom: var(--rule-thin) solid var(--ink);
+  padding: var(--calc3-spacing-lg) var(--calc3-spacing-md);
+  margin-block: var(--calc3-spacing-md) var(--calc3-spacing-lg);
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .calc3-calculator-main {
+    padding: var(--calc3-spacing-xl);
+  }
+}
+
+/* Mini eyebrow editoriale prima del calcolatore */
+.calc3-calculator-main::before {
+  content: 'Calcolatore · Strumento gratuito';
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--rosso);
+  margin-bottom: var(--calc3-spacing-sm);
+  padding-bottom: var(--calc3-spacing-xs);
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+}
+
+/* Box "Risultato BMI" e simili: styling editoriale */
+.calc3-calculator-main #bmiValue,
+.calc3-calculator-main [id*="results-title"],
+.calc3-calculator-main .calc-result-display,
+.calc3-calculator-main [class*="result"]:not(.calc3-cta) {
+  font-family: var(--font);
+}
+
+/* Bottoni del calcolatore (Calcola, Reset) — coerenti con stile newspaper */
+.calc3-calculator-main button[type="submit"],
+.calc3-calculator-main button.calc-btn,
+.calc3-calculator-main .calc3-calculate-btn,
+.calc3-calculator-main button[id*="alcula"],
+.calc3-calculator-main button[id*="alcola"] {
+  min-height: var(--calc3-touch-target);
+  border-radius: 0;
+  font-family: var(--font);
+}
+
+
+/* ─── 4. CALCOLATORI CORRELATI — grid editoriale ─── */
+
+.calc3-related-calculators {
+  margin-block: var(--calc3-spacing-xl);
+  padding-top: var(--calc3-spacing-xl);
+  border-top: var(--rule-bold) solid var(--ink);
+}
+
+.calc3-related-calculators__title {
+  font-family: var(--font);
+  font-size: var(--t-titolo);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 var(--calc3-spacing-sm) 0;
+  color: var(--ink);
+}
+
+.calc3-related-calculators__title::before {
+  content: 'Rubrica · ';
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--rosso);
+  vertical-align: super;
+  font-weight: 400;
+}
+
+.calc3-related-calculators__intro {
+  font-family: var(--font);
+  font-style: italic;
+  font-size: var(--t-sommario);
+  color: var(--ink-soft);
+  margin: 0 0 var(--calc3-spacing-lg) 0;
+  max-width: 60ch;
+}
+
+.calc3-related-calculators__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--calc3-spacing-lg);
+  margin-bottom: var(--calc3-spacing-lg);
+}
+
+@media (min-width: 600px) {
+  .calc3-related-calculators__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--calc3-spacing-xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .calc3-related-calculators__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.calc3-related-calculators__item,
+.calc3-related-calculators__grid > * {
+  padding: var(--calc3-spacing-md);
+  background: var(--paper-bright);
+  border-top: var(--rule-thin) solid var(--ink);
+  min-width: 0;
+}
+
+.calc3-related-calculators__item a,
+.calc3-related-calculators__grid a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* ─── Card BEM (markup: calc3_display_related_calculators, parent seo-enhancements.php)
+   Struttura uniforme: icona in box fisso (normalizza SVG inline / img / thumbnail
+   raster / FontAwesome), titolo, descrizione clampata, categoria in fondo.
+   Hover: cambia SOLO il titolo, mai sottolineatura sull'intera card. 2026-07-19 ─── */
+
+.calc3-related-calculators__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calc3-spacing-sm);
+  height: 100%;
+  min-width: 0;
+}
+
+.calc3-related-calculators__icon {
+  width: 80px;
+  height: 80px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.calc3-related-calculators__icon img,
+.calc3-related-calculators__icon svg,
+.calc3-related-calculators__svg,
+.calc3-related-calculators__svg-inline,
+.calc3-related-calculators__svg-inline svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.calc3-related-calculators__icon i {
+  font-size: 2.2rem;
+  color: var(--rosso);
+}
+
+.calc3-related-calculators__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.calc3-related-calculators__name {
+  font-family: var(--font);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--ink);
+}
+
+.calc3-related-calculators__description {
+  margin: 0;
+  font-size: var(--t-corpo-sm);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.calc3-related-calculators__category {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.calc3-related-calculators__grid a.calc3-related-calculators__card:hover,
+.calc3-related-calculators__grid a.calc3-related-calculators__card:visited {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.calc3-related-calculators__card:hover .calc3-related-calculators__name {
+  color: var(--rosso);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.calc3-related-calculators__more {
+  padding-block: var(--calc3-spacing-md);
+  text-align: end;
+  border-top: var(--rule-hair) solid var(--ink-faint);
+}
+
+.calc3-related-calculators__more a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--calc3-touch-target);
+  padding: var(--calc3-spacing-xs) var(--calc3-spacing-md);
+  font-family: var(--font);
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule-thin);
+  text-underline-offset: 4px;
+}
+
+/* La freccia non deve ereditare l'underline (inline-block la interrompe)
+   e serve aria tra testo e freccia. */
+.calc3-related-calculators__more a i,
+.calc3-related-calculators__more a svg {
+  display: inline-block;
+  margin-inline-start: 0.4em;
+  text-decoration: none;
+}
+
+.calc3-related-calculators__more a:hover,
+.calc3-related-calculators__more a:focus-visible {
+  color: var(--rosso);
+  outline: none;
+}
+
+.calc3-related-calculators__more a:focus-visible {
+  outline: var(--rule-thin) solid var(--rosso);
+  outline-offset: 3px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   calc3-card.css — Calculator Card Component (child theme calc3-quotidiano)
+   Dipende da: tokens.css + calc3-tokens-restyle.css
+   Estratto da OpenDesign/calc3-card-v2.html
+   ═══════════════════════════════════════════════════════════════════════ */
+
+
+/* ═══════════════════════════════════════════════════
+   RESET — scope solo dentro la card
+   ═══════════════════════════════════════════════════ */
+
+.calc3-card *,
+.calc3-card *::before,
+.calc3-card *::after { box-sizing: border-box; }
+
+
+/* ═══════════════════════════════════════════════════
+   CARD — contenitore principale
+   ═══════════════════════════════════════════════════ */
+
+.calc3-card {
+  border-top: var(--rule-bold) solid var(--ink);
+  border-bottom: var(--rule-bold) solid var(--ink);
+  padding: var(--calc3-spacing-lg) 0;
+  max-width: var(--paper-max);
+}
+
+/* Sponsor bar — nascosta di default */
+.calc3-card__sponsor {
+  display: none;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   MASTHEAD
+   ═══════════════════════════════════════════════════ */
+
+.calc3-card__masthead {
+  margin-bottom: var(--calc3-spacing-xl);
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+  padding-bottom: var(--calc3-spacing-lg);
+}
+.calc3-card__eyebrow {
+  font-size: var(--t-occhiello);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--rosso);
+  margin: 0 0 var(--calc3-spacing-sm);
+  font-weight: 500;
+}
+.calc3-card__title {
+  font-size: var(--t-titolo);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--calc3-spacing-sm);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.calc3-card__lead {
+  font-size: var(--t-sommario);
+  font-style: italic;
+  color: var(--ink-muted);
+  margin: 0 0 var(--calc3-spacing-sm);
+  max-width: 65ch;
+  line-height: 1.5;
+}
+.calc3-card__byline {
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   CARD BODY — contiene form + result
+   ═══════════════════════════════════════════════════ */
+
+.calc3-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calc3-spacing-lg);
+  padding-bottom: 5rem; /* spazio per bottom-sheet mobile */
+}
+
+
+/* ═══════════════════════════════════════════════════
+   FORM
+   ═══════════════════════════════════════════════════ */
+
+.calc3-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--calc3-spacing-md);
+  max-width: var(--calc3-container-calculator);
+}
+
+.calc3-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--calc3-spacing-md);
+}
+.calc3-form__row > * {
+  min-width: 0;
+}
+
+/* Campo singolo */
+.calc3-field {
+  display: flex;
+  flex-direction: column;
+}
+.calc3-field__label {
+  font-family: var(--font);
+  font-size: var(--t-corpo-sm);
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-bottom: var(--calc3-spacing-xs);
+}
+.calc3-field__input {
+  display: block;
+  width: 100%;
+  min-height: var(--calc3-touch-target);
+  font-family: var(--font);
+  font-size: var(--t-corpo);
+  color: var(--ink);
+  background: var(--paper-bright);
+  border: var(--rule-hair) solid var(--ink-faint);
+  border-radius: 0;
+  padding: var(--calc3-spacing-sm) var(--calc3-spacing-md);
+  transition: border-color 0.15s;
+}
+.calc3-field__input:focus {
+  outline: 2px solid var(--rosso);
+  outline-offset: 2px;
+  border-color: var(--rosso);
+}
+.calc3-field__hint {
+  font-size: var(--t-didascalia);
+  font-style: italic;
+  color: var(--ink-faint);
+  margin-top: var(--calc3-spacing-xs);
+}
+
+/* Select custom */
+.calc3-field__select-wrap {
+  position: relative;
+}
+.calc3-field__select-wrap::after {
+  content: '';
+  position: absolute;
+  right: var(--calc3-spacing-md);
+  top: 50%;
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 2px solid var(--ink-muted);
+  border-bottom: 2px solid var(--ink-muted);
+  transform: translateY(-65%) rotate(45deg);
+  pointer-events: none;
+}
+select.calc3-field__input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: var(--calc3-spacing-xl);
+  cursor: pointer;
+}
+
+/* Errore */
+.calc3-field--error .calc3-field__input {
+  border-color: var(--calc3-color-danger);
+  border-width: 2px;
+}
+.calc3-field__error {
+  font-size: var(--t-didascalia);
+  color: var(--calc3-color-danger);
+  margin-top: var(--calc3-spacing-xs);
+  font-weight: 500;
+}
+
+/* Azioni form (bottone) */
+.calc3-form__actions {
+  padding-top: var(--calc3-spacing-xs);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   BOTTONE
+   ═══════════════════════════════════════════════════ */
+
+.calc3-btn {
+  font-family: var(--font);
+  font-size: var(--t-corpo-sm);
+  font-weight: 700;
+  min-height: var(--calc3-touch-target);
+  padding: var(--calc3-spacing-sm) var(--calc3-spacing-xl);
+  border: var(--rule-thin) solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: background-color 0.15s, box-shadow 0.15s, transform 0.1s;
+  display: inline-block;
+}
+.calc3-btn--primary {
+  background: var(--rosso);
+  color: var(--paper);
+  border-color: var(--rosso-deep);
+  box-shadow: var(--calc3-shadow-brutal-md);
+}
+.calc3-btn--primary:hover {
+  background: var(--rosso-deep);
+}
+.calc3-btn--primary:focus-visible {
+  outline: 2px solid var(--rosso);
+  outline-offset: 2px;
+}
+.calc3-btn--primary:active {
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(2px, 2px);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   RESULT PANEL — in card-context (bottom-sheet mobile)
+   ═══════════════════════════════════════════════════ */
+
+.calc3-card .calc3-result {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--paper);
+  border-top: var(--rule-bold) solid var(--ink);
+  box-shadow: 0 -4px 0 var(--ink);
+}
+
+.calc3-card .calc3-result__header {
+  font-size: var(--t-occhiello);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin: 0 0 var(--calc3-spacing-md);
+  padding-bottom: var(--calc3-spacing-xs);
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+  font-weight: 500;
+}
+
+/* Stato vuoto */
+.calc3-card .calc3-result__empty {
+  font-style: italic;
+  color: var(--ink-muted);
+  font-size: var(--t-corpo);
+  padding: var(--calc3-spacing-lg) 0;
+}
+
+/* Toggle mobile (bottom-sheet) */
+.calc3-result__toggle {
+  display: flex;
+  width: 100%;
+  min-height: var(--calc3-touch-target);
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--calc3-spacing-sm) var(--calc3-spacing-md);
+  background: none;
+  border: none;
+  font-family: var(--font);
+  font-size: var(--t-corpo-sm);
+  color: var(--ink);
+  cursor: pointer;
+  gap: var(--calc3-spacing-sm);
+  text-align: left;
+}
+.calc3-result__toggle-label {
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+.calc3-result__toggle-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  flex: 1;
+  text-align: right;
+}
+.calc3-result__toggle-chevron {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 6px solid var(--ink);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+.calc3-result[data-expanded="true"] .calc3-result__toggle-chevron {
+  transform: rotate(180deg);
+}
+
+/* Body dei risultati — collassato su mobile */
+.calc3-card .calc3-result__body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+  padding: 0 var(--calc3-spacing-md);
+}
+.calc3-card .calc3-result[data-expanded="true"] .calc3-result__body {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-bottom: var(--calc3-spacing-lg);
+}
+
+/* Singolo risultato — layout orizzontale (card-context) */
+.calc3-card .calc3-result__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: var(--calc3-spacing-sm) 0;
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+  gap: var(--calc3-spacing-sm);
+}
+.calc3-card .calc3-result__item:last-child {
+  border-bottom: none;
+}
+.calc3-card .calc3-result__label {
+  font-size: var(--t-corpo-sm);
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+.calc3-card .calc3-result__value {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Risultato primario — layout verticale, enfatizzato */
+.calc3-card .calc3-result__item--primary {
+  display: block;
+  border-bottom: var(--rule-bold) solid var(--ink);
+  padding-bottom: var(--calc3-spacing-md);
+  margin-bottom: var(--calc3-spacing-xs);
+}
+.calc3-card .calc3-result__item--primary .calc3-result__label {
+  display: block;
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: var(--calc3-spacing-xs);
+}
+.calc3-card .calc3-result__item--primary .calc3-result__value {
+  display: block;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   GAUGE / METER — lineare in card-context
+   ═══════════════════════════════════════════════════ */
+
+.calc3-card .calc3-gauge {
+  margin: var(--calc3-spacing-md) 0;
+}
+.calc3-card .calc3-gauge__track {
+  position: relative;
+  height: 12px;
+  background: linear-gradient(to right,
+    var(--calc3-gauge-zone-low),
+    var(--calc3-gauge-zone-mid),
+    var(--calc3-gauge-zone-high)
+  );
+  border: var(--rule-hair) solid var(--ink-faint);
+}
+.calc3-card .calc3-gauge__marker {
+  position: absolute;
+  top: -4px;
+  width: 3px;
+  height: calc(100% + 8px);
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+.calc3-card .calc3-gauge__labels {
+  display: flex;
+  margin-top: var(--calc3-spacing-xs);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+.calc3-card .calc3-gauge__labels span {
+  text-align: center;
+  line-height: 1.3;
+}
+/* Proporzioni delle fasce BMI: 15–18.5 / 18.5–25 / 25–30 / 30–40 */
+.calc3-card .calc3-gauge__labels span:nth-child(1) { flex: 3.5; }
+.calc3-card .calc3-gauge__labels span:nth-child(2) { flex: 6.5; }
+.calc3-card .calc3-gauge__labels span:nth-child(3) { flex: 5; }
+.calc3-card .calc3-gauge__labels span:nth-child(4) { flex: 10; }
+
+
+/* ═══════════════════════════════════════════════════
+   STATI
+   ═══════════════════════════════════════════════════ */
+
+/* Loading skeleton */
+.calc3-card .calc3-result--loading .calc3-result__value {
+  background: linear-gradient(90deg,
+    var(--paper-shade) 25%,
+    var(--paper-bright) 50%,
+    var(--paper-shade) 75%
+  );
+  background-size: 200% 100%;
+  animation: calc3-skeleton 1.5s ease-in-out infinite;
+  color: transparent;
+  min-width: 6em;
+  display: inline-block;
+}
+@keyframes calc3-skeleton {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes calc3-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   VARIANTI
+   ═══════════════════════════════════════════════════ */
+
+/* Compact — padding ridotto */
+.calc3-card--compact {
+  padding: var(--calc3-spacing-md) 0;
+}
+.calc3-card--compact .calc3-card__masthead {
+  margin-bottom: var(--calc3-spacing-md);
+  padding-bottom: var(--calc3-spacing-sm);
+}
+.calc3-card--compact .calc3-form {
+  gap: var(--calc3-spacing-sm);
+}
+
+/* Rich — result area espansa */
+.calc3-card--rich .calc3-result__item--primary .calc3-result__value {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+/* Commercial — barra sponsor visibile */
+.calc3-card--commercial .calc3-card__sponsor {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--calc3-spacing-sm);
+  padding: var(--calc3-spacing-xs) var(--calc3-spacing-md);
+  background: var(--rosso-tint);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: var(--calc3-spacing-md);
+  border-bottom: var(--rule-hair) solid var(--rosso);
+}
+.calc3-card__sponsor-tag {
+  font-weight: 500;
+}
+.calc3-card__sponsor-link {
+  color: var(--rosso);
+  text-decoration: none;
+  font-weight: 500;
+}
+.calc3-card__sponsor-link:hover {
+  color: var(--rosso-deep);
+  text-decoration: underline;
+}
+
+/* Embed — senza masthead, bordo completo */
+.calc3-card--embed .calc3-card__masthead {
+  display: none;
+}
+.calc3-card--embed {
+  border: var(--rule-thin) solid var(--ink-faint);
+  padding: var(--calc3-spacing-md);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE — form row 2-col ≥ 480px
+   ═══════════════════════════════════════════════════ */
+
+@media (min-width: 480px) {
+  .calc3-form__row--2col {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE — TABLET ≥ 768px
+   result come card flottante, bottom-sheet disattivato
+   ═══════════════════════════════════════════════════ */
+
+@media (min-width: 768px) {
+  .calc3-card {
+    padding: var(--calc3-spacing-xl) 0;
+  }
+  .calc3-card__body {
+    padding-bottom: 0;
+  }
+  .calc3-card .calc3-result {
+    position: static;
+    box-shadow: var(--calc3-shadow-brutal-md);
+    padding: var(--calc3-spacing-lg);
+    background: var(--paper-bright);
+    border: var(--rule-hair) solid var(--ink-faint);
+    border-top: var(--rule-bold) solid var(--ink);
+  }
+  .calc3-result__toggle {
+    display: none;
+  }
+  .calc3-card .calc3-result__body {
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE — DESKTOP ≥ 1024px
+   grid 2 colonne, result panel sticky + rule verticale
+   ═══════════════════════════════════════════════════ */
+
+@media (min-width: 1024px) {
+  .calc3-card__body {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--calc3-spacing-xl);
+    align-items: start;
+  }
+  .calc3-card__body > * {
+    min-width: 0;
+  }
+  .calc3-card .calc3-result {
+    position: sticky;
+    top: var(--calc3-spacing-xl);
+    align-self: start;
+    box-shadow: none;
+    background: transparent;
+    border: none;
+    border-inline-start: var(--rule-thin) solid var(--ink-faint);
+    padding: 0;
+    padding-inline-start: var(--calc3-spacing-xl);
+  }
+
+  /* Embed su desktop: niente sticky, niente rule */
+  .calc3-card--embed .calc3-result {
+    border-inline-start: none;
+    padding-inline-start: var(--calc3-spacing-lg);
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE BOTTOM-SHEET — escape hatch
+   data-mobile-summary="off" disattiva il bottom-sheet
+   ═══════════════════════════════════════════════════ */
+
+@media (max-width: 767px) {
+  .calc3-card[data-mobile-summary="off"] .calc3-result {
+    position: static;
+    border-top: var(--rule-bold) solid var(--ink);
+    box-shadow: none;
+    padding: var(--calc3-spacing-md);
+    background: var(--paper-bright);
+  }
+  .calc3-card[data-mobile-summary="off"] .calc3-result__toggle {
+    display: none;
+  }
+  .calc3-card[data-mobile-summary="off"] .calc3-result__body {
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+  .calc3-card[data-mobile-summary="off"] .calc3-card__body {
+    padding-bottom: 0;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   calc3-result.css — Result Panel Component (child theme calc3-quotidiano)
+   Dipende da: tokens.css + calc3-tokens-restyle.css
+   Estratto da OpenDesign/calc3-result-v1.html
+   ═══════════════════════════════════════════════════════════════════════ */
+
+
+/* ═══════════════════════════════════════════════════
+   RESET — scope solo dentro il pannello risultato
+   ═══════════════════════════════════════════════════ */
+
+.calc3-result *,
+.calc3-result *::before,
+.calc3-result *::after { box-sizing: border-box; }
+
+
+/* ═══════════════════════════════════════════════════
+   RESULT PANEL — base
+   ═══════════════════════════════════════════════════ */
+
+.calc3-result {
+  background: var(--paper-shade);
+  border-top: var(--rule-bold) solid var(--ink);
+  padding: var(--calc3-spacing-lg);
+  max-width: var(--calc3-container-calculator);
+}
+
+.calc3-result__header {
+  font-size: var(--t-occhiello);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin: 0 0 var(--calc3-spacing-lg);
+  padding-bottom: var(--calc3-spacing-xs);
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+  font-weight: 500;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   PRIMARY — valore principale
+   ═══════════════════════════════════════════════════ */
+
+.calc3-result__primary {
+  margin-bottom: var(--calc3-spacing-lg);
+  padding-bottom: var(--calc3-spacing-md);
+  border-bottom: var(--rule-bold) solid var(--ink);
+}
+.calc3-result__label {
+  display: block;
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: var(--calc3-spacing-xs);
+  font-weight: 500;
+}
+.calc3-result__value {
+  display: block;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--rosso);
+  font-variant-numeric: tabular-nums;
+  min-height: 1.2em;
+  overflow-wrap: anywhere;
+}
+.calc3-result__unit {
+  display: inline-block;
+  font-size: var(--t-corpo);
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-inline-start: var(--calc3-spacing-xs);
+  vertical-align: baseline;
+}
+.calc3-result__verdict {
+  display: block;
+  font-size: var(--t-sommario);
+  font-style: italic;
+  color: var(--ink-soft);
+  margin-top: var(--calc3-spacing-xs);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   VIZ SLOT — contenitore per gauge/chart
+   ═══════════════════════════════════════════════════ */
+
+.calc3-result__viz {
+  margin-bottom: var(--calc3-spacing-lg);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   GAUGE — semicircolare SVG (.calc3-gauge--arc)
+   ═══════════════════════════════════════════════════ */
+
+.calc3-gauge--arc {
+  position: relative;
+  max-width: 280px;
+  margin: 0 auto;
+}
+.calc3-gauge--arc svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.calc3-gauge--arc__center {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+.calc3-gauge--arc__center-value {
+  display: block;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.calc3-gauge--arc__center-unit {
+  display: block;
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.calc3-gauge--arc__labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: var(--calc3-spacing-xs);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   GAUGE — lineare (backward-compat con calc3-card v2)
+   ═══════════════════════════════════════════════════ */
+
+.calc3-gauge--linear {
+  margin: var(--calc3-spacing-md) 0;
+}
+.calc3-gauge--linear__track {
+  position: relative;
+  height: 12px;
+  background: linear-gradient(to right,
+    var(--calc3-gauge-zone-low),
+    var(--calc3-gauge-zone-mid),
+    var(--calc3-gauge-zone-high)
+  );
+  border: var(--rule-hair) solid var(--ink-faint);
+}
+.calc3-gauge--linear__marker {
+  position: absolute;
+  top: -4px;
+  width: 3px;
+  height: calc(100% + 8px);
+  background: var(--ink);
+  transform: translateX(-50%);
+}
+.calc3-gauge--linear__labels {
+  display: flex;
+  margin-top: var(--calc3-spacing-xs);
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+.calc3-gauge--linear__labels span {
+  text-align: center;
+  line-height: 1.3;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   DETAILS — dl grid 2-col
+   ═══════════════════════════════════════════════════ */
+
+.calc3-result__details {
+  margin: 0;
+  padding: 0;
+}
+.calc3-result__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--calc3-spacing-sm);
+  align-items: baseline;
+  padding: var(--calc3-spacing-sm) 0;
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+}
+.calc3-result__row > * {
+  min-width: 0;
+}
+.calc3-result__row:last-child {
+  border-bottom: none;
+}
+.calc3-result__row dt {
+  font-size: var(--t-corpo-sm);
+  color: var(--ink-muted);
+  margin: 0;
+}
+.calc3-result__row dd {
+  font-size: var(--t-corpo);
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   TABLE — multi-scenario (variante --tabular)
+   ═══════════════════════════════════════════════════ */
+
+.calc3-result__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-corpo-sm);
+  margin-top: var(--calc3-spacing-md);
+}
+.calc3-result__table thead th {
+  font-size: var(--t-meta);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  font-weight: 500;
+  text-align: left;
+  padding: var(--calc3-spacing-xs) var(--calc3-spacing-sm);
+  border-bottom: var(--rule-thin) solid var(--ink);
+}
+.calc3-result__table thead th:not(:first-child) {
+  text-align: right;
+}
+.calc3-result__table tbody td {
+  padding: var(--calc3-spacing-sm);
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+  vertical-align: baseline;
+}
+.calc3-result__table tbody td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ink);
+}
+.calc3-result__table tbody td:first-child {
+  color: var(--ink-muted);
+}
+.calc3-result__table tbody tr:last-child td {
+  border-bottom: none;
+}
+.calc3-result__table tbody tr.calc3-result__table-highlight td {
+  background: var(--paper-bright);
+  font-weight: 700;
+}
+.calc3-result__table tbody tr.calc3-result__table-highlight td:first-child {
+  color: var(--ink);
+}
+
+.calc3-result__table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   ACTIONS — bottoni secondari
+   ═══════════════════════════════════════════════════ */
+
+.calc3-result__actions {
+  display: flex;
+  gap: var(--calc3-spacing-sm);
+  flex-wrap: wrap;
+  margin-top: var(--calc3-spacing-lg);
+  padding-top: var(--calc3-spacing-md);
+  border-top: var(--rule-hair) solid var(--ink-faint);
+}
+
+.calc3-result .calc3-btn {
+  font-family: var(--font);
+  font-size: var(--t-corpo-sm);
+  font-weight: 700;
+  min-height: var(--calc3-touch-target);
+  padding: var(--calc3-spacing-sm) var(--calc3-spacing-xl);
+  border: var(--rule-thin) solid var(--ink);
+  border-radius: 0;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: background-color 0.15s, box-shadow 0.15s, transform 0.1s;
+  display: inline-block;
+  background: var(--rosso);
+  color: var(--paper);
+  border-color: var(--rosso-deep);
+  box-shadow: var(--calc3-shadow-brutal-md);
+}
+.calc3-result .calc3-btn:hover {
+  background: var(--rosso-deep);
+}
+.calc3-result .calc3-btn:focus-visible {
+  outline: 2px solid var(--rosso);
+  outline-offset: 2px;
+}
+.calc3-result .calc3-btn:active {
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translate(2px, 2px);
+}
+.calc3-result .calc3-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink-faint);
+  box-shadow: none;
+}
+.calc3-result .calc3-btn--ghost:hover {
+  background: var(--paper-bright);
+  border-color: var(--ink);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   STATO VUOTO
+   ═══════════════════════════════════════════════════ */
+
+.calc3-result__empty {
+  font-style: italic;
+  color: var(--ink-muted);
+  font-size: var(--t-corpo);
+  padding: var(--calc3-spacing-lg) 0;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   LOADING — skeleton animation
+   ═══════════════════════════════════════════════════ */
+
+.calc3-result--loading .calc3-result__value,
+.calc3-result--loading .calc3-result__row dd {
+  background: linear-gradient(90deg,
+    var(--paper-shade) 25%,
+    var(--paper-bright) 50%,
+    var(--paper-shade) 75%
+  );
+  background-size: 200% 100%;
+  animation: calc3-skeleton 1.5s ease-in-out infinite;
+  color: transparent;
+  min-width: 5em;
+  display: inline-block;
+}
+@keyframes calc3-skeleton {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+
+/* ═══════════════════════════════════════════════════
+   VARIANTI
+   ═══════════════════════════════════════════════════ */
+
+.calc3-result--minimal .calc3-result__details,
+.calc3-result--minimal .calc3-result__viz {
+  display: none;
+}
+.calc3-result--minimal .calc3-result__primary {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.calc3-result--rich .calc3-result__viz {
+  margin-bottom: var(--calc3-spacing-xl);
+}
+
+.calc3-result--tabular .calc3-result__details {
+  display: none;
+}
+
+.calc3-result--negative .calc3-result__value {
+  color: var(--calc3-color-danger);
+}
+.calc3-result--negative .calc3-result__verdict {
+  color: var(--calc3-color-danger);
+  font-weight: 500;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   ERROR — stato di errore (input invalido, fetch fallito)
+   ═══════════════════════════════════════════════════ */
+
+.calc3-result--error {
+  border-top-color: var(--rosso-deep);
+  border-top-width: var(--rule-bold);
+  border-left: var(--rule-bold) solid var(--rosso);
+  background:
+    linear-gradient(var(--rosso-tint, rgba(214, 62, 58, 0.05)),
+                    var(--rosso-tint, rgba(214, 62, 58, 0.05))),
+    var(--paper-shade);
+}
+.calc3-result--error .calc3-result__header::before {
+  content: "⚠";
+  display: inline-block;
+  margin-inline-end: var(--calc3-spacing-xs);
+  color: var(--rosso);
+  font-weight: 700;
+}
+.calc3-result--error .calc3-result__header {
+  color: var(--rosso);
+  border-bottom-color: var(--rosso);
+}
+.calc3-result--error .calc3-result__value {
+  color: var(--rosso);
+}
+.calc3-result__error-message {
+  display: block;
+  font-size: var(--t-corpo-sm);
+  font-weight: 500;
+  color: var(--rosso);
+  margin-top: var(--calc3-spacing-sm);
+  padding: var(--calc3-spacing-sm) var(--calc3-spacing-md);
+  border-inline-start: var(--rule-thin) solid var(--rosso);
+  background: var(--rosso-tint, rgba(214, 62, 58, 0.05));
+}
+
+
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════ */
+
+@media (min-width: 768px) {
+  .calc3-result {
+    box-shadow: var(--calc3-shadow-brutal-md);
+  }
+}
+
+@media (max-width: 479px) {
+  .calc3-result__table thead th,
+  .calc3-result__table tbody td {
+    padding: var(--calc3-spacing-xs);
+    font-size: var(--t-didascalia);
+  }
+}
+
+/* ============================================================
+   COMPONENTS — masthead, nav, hero, machine, rubriche, feature, footer
+   ============================================================ */
+
+/* === MASTHEAD === */
+.masthead {
+  /* solo padding verticale: il padding orizzontale viene da .paper */
+  padding-block: 18px 0;
+  margin-bottom: 8px;
+}
+.masthead-top {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: var(--rule-hair) solid var(--ink);
+  padding: 0 0 10px;
+  font-size: var(--t-meta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.masthead-top .price { color: var(--rosso); font-weight: 700; }
+
+.nameplate {
+  font-size: clamp(2.4rem, 7vw, 5.4rem);
+  font-weight: 800;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  margin: 14px 0 0;
+  text-align: center;
+  color: var(--ink);
+}
+.nameplate em {
+  font-style: italic;
+  color: var(--rosso);
+}
+.nameplate a { color: inherit; }
+.tagline {
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-muted);
+  margin: 10px 0 14px;
+  font-size: 1rem;
+}
+.double-rule {
+  border-top: var(--rule-thin) solid var(--ink);
+  border-bottom: var(--rule-thin) solid var(--ink);
+  height: 6px;
+  margin-top: 6px;
+}
+
+/* === NAV (rubriche) === */
+.nav {
+  display: flex;
+  gap: 1.6rem;
+  padding: 14px 0;
+  border-bottom: var(--rule-thin) solid var(--ink);
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.nav-links {
+  display: flex;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav-links a {
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 4px 0;
+  border-bottom: var(--rule-bold) solid transparent;
+}
+.nav-links a:hover { color: var(--rosso); }
+.nav-links .current-menu-item a,
+.nav-links a.is-current {
+  border-bottom-color: var(--ink);
+}
+.nav-search {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+.nav-search input {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  outline: none;
+  padding: 2px 0;
+  min-width: 180px;
+  color: var(--ink);
+}
+.nav-search input::placeholder { color: var(--ink-faint); font-style: italic; }
+.nav-tools {
+  display: flex; gap: 8px; align-items: center;
+}
+.theme-toggle,
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: var(--rule-hair) solid var(--ink);
+  padding: 4px 10px;
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.theme-toggle:hover,
+.lang-toggle:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.lang-toggle__current { color: var(--rosso); }
+.lang-toggle:hover .lang-toggle__current,
+.lang-toggle:hover .lang-toggle__alt {
+  color: var(--paper);
+}
+.lang-toggle__sep { color: var(--ink-faint); margin: 0 1px; }
+.lang-toggle__alt { color: var(--ink-muted); }
+
+/* === LANG SWITCH (dropdown, plugin calc3-i18n) === */
+.lang-switch {
+  position: relative;
+  display: inline-block;
+}
+.lang-switch__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: var(--rule-hair) solid var(--ink);
+  padding: 4px 8px 4px 10px;
+  font-family: var(--font);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  line-height: 1.4;
+}
+.lang-switch__toggle:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.lang-switch__current { color: var(--rosso); }
+.lang-switch__toggle:hover .lang-switch__current { color: var(--paper); }
+.lang-switch__caret {
+  font-size: 0.7rem;
+  transition: transform .15s;
+  color: var(--ink-muted);
+}
+.lang-switch__toggle:hover .lang-switch__caret { color: var(--paper); }
+.lang-switch[data-open="true"] .lang-switch__caret { transform: rotate(180deg); }
+
+.lang-switch__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 50;
+  min-width: 180px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background: var(--paper-bright);
+  border: var(--rule-thin) solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+.lang-switch__menu[hidden] { display: none; }
+
+.lang-switch__item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  text-decoration: none;
+  color: var(--ink);
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+}
+.lang-switch__menu li:last-child .lang-switch__item { border-bottom: 0; }
+.lang-switch__item:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.lang-switch__item:hover .lang-switch__code,
+.lang-switch__item:hover .lang-switch__name { color: inherit; }
+
+.lang-switch__code {
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: var(--rosso);
+  min-width: 28px;
+  font-variant-numeric: lining-nums;
+}
+.lang-switch__name {
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.lang-switch__item.is-current {
+  background: var(--paper-shade);
+  cursor: default;
+}
+.lang-switch__item.is-current::after {
+  content: "·";
+  margin-left: auto;
+  color: var(--rosso);
+  font-weight: 900;
+}
+
+/* === MENU TOGGLE (mobile) === */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: var(--rule-hair) solid var(--ink);
+  padding: 6px 12px;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+}
+@media (max-width: 800px) {
+  .menu-toggle { display: inline-flex; }
+  .nav-links { display: none; width: 100%; flex-direction: column; gap: 0; }
+  .nav-links.is-open { display: flex; }
+  .nav-links li { width: 100%; border-bottom: var(--rule-hair) solid var(--ink); }
+  .nav-links a { display: block; padding: 12px 0; }
+  .nav { gap: 0.5rem; }
+  .nav-search { width: 100%; }
+  .nav-search input { width: 100%; }
+}
+
+/* === HERO (3-col: lead | machine | side) === */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 0.85fr;
+  gap: var(--col-gap-wide);
+  padding: var(--section-rhythm) 0 var(--section-rhythm);
+  /* niente border-bottom: lo stacco con la sezione successiva lo facciamo col padding */
+}
+.hero .lead-col {
+  border-right: var(--rule-hair) solid var(--ink);
+  padding-right: var(--col-gap-wide);
+  display: flex;
+  flex-direction: column;
+}
+.hero .lead-col .t-occhiello {
+  margin-bottom: 18px;
+}
+.hero .lead-col .lead-title {
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin: 0 0 22px;
+  font-variation-settings: "opsz" 72;
+  color: var(--ink);
+}
+.hero .lead-col .lead-title em { font-style: italic; color: var(--rosso); }
+.hero .lead-col .lead-title a { color: inherit; }
+.hero .lead-col .t-sommario {
+  margin-top: 0;
+  margin-bottom: auto;
+}
+.hero .by {
+  font-size: var(--t-meta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: var(--rule-hair) solid var(--ink);
+}
+.hero .by em { font-style: italic; color: var(--rosso); }
+.hero > div:has(.machine) {
+  align-self: center;
+}
+
+/* === SIDE (spalla destra) === */
+.side {
+  border-left: var(--rule-hair) solid var(--ink);
+  padding-left: var(--col-gap);
+}
+.side .item {
+  padding: 16px 0;
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+}
+.side .item:first-child { padding-top: 0; }
+.side .item:last-child { border-bottom: 0; padding-bottom: 0; }
+.side .item h3,
+.side .item h4 {
+  margin: 8px 0 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.side .item h3 a,
+.side .item h4 a { color: inherit; }
+.side .item .by {
+  font-size: var(--t-meta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rosso);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: block;
+}
+.top-callout {
+  background: var(--paper-shade);
+  border: var(--rule-thin) solid var(--ink);
+  padding: 18px 16px;
+  margin-bottom: 22px;
+}
+.top-callout .t-occhiello { display: block; margin-bottom: 10px; }
+.top-callout p {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  margin: 0;
+  line-height: 1.5;
+}
+.top-callout strong { font-style: normal; font-weight: 800; }
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: var(--section-tight);
+  }
+  .hero .lead-col {
+    border-right: 0;
+    padding-right: 0;
+    border-bottom: var(--rule-hair) solid var(--ink);
+    padding-bottom: var(--section-tight);
+  }
+  .side {
+    border-left: 0;
+    padding-left: 0;
+    border-top: var(--rule-hair) solid var(--ink);
+    padding-top: var(--section-tight);
+  }
+}
+
+/* === MACHINE (calcolatrice fisica anni '70) === */
+.machine {
+  background: linear-gradient(180deg, #d4cab2 0%, #c9bfa5 100%);
+  border: 1.5px solid var(--ink);
+  border-bottom-width: 4px;
+  border-radius: 4px 4px 8px 8px;
+  padding: 18px 18px 22px;
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 0 0 1px var(--ink-faint) inset,
+    6px 6px 0 var(--ink);
+  font-variant-numeric: tabular-nums lining-nums;
+  max-width: 320px;
+  margin: 0 auto;
+}
+[data-theme="dark"] .machine {
+  background: linear-gradient(180deg, #3a352a 0%, #2c281f 100%);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.08) inset,
+    0 0 0 1px var(--ink-faint) inset,
+    6px 6px 0 #000;
+}
+.machine-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+.machine-label em {
+  font-style: italic;
+  color: var(--rosso);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 12px;
+}
+.machine .display {
+  background: #1a1f15;
+  color: #6df04a;
+  text-shadow: 0 0 6px rgba(109,240,74,0.45);
+  border: 1.5px solid #0a0d08;
+  border-radius: 3px;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: right;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 0 rgba(255,255,255,0.4) inset;
+  word-break: break-all;
+}
+.machine .display .small {
+  font-size: 10px;
+  opacity: 0.55;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--font);
+  font-weight: 600;
+}
+.machine .keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.machine .key {
+  appearance: none;
+  border: 1px solid var(--ink);
+  background: #f0e8d4;
+  color: #0e0d0c;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 14px;
+  height: 38px;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 0;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.7) inset,
+    0 -2px 0 rgba(0,0,0,0.18) inset,
+    0 2px 0 var(--ink-faint);
+}
+.machine .key:hover { background: #f6efde; }
+.machine .key.func {
+  background: #d8d2bf;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.machine .key.eq {
+  background: var(--rosso);
+  color: var(--paper);
+  border-color: var(--rosso-deep);
+}
+.machine .key.zero { grid-column: span 2; }
+.machine-caption {
+  font-style: italic;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  text-align: center;
+  margin: 10px auto 0;
+  max-width: 320px;
+}
+.machine-caption em { color: var(--rosso); font-weight: 700; }
+
+/* === RUBRICHE === */
+.sections-block {
+  padding: var(--section-rhythm) 0 0;
+  margin-bottom: var(--section-rhythm);
+}
+.sections-head {
+  border-top: var(--rule-black) solid var(--ink);
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.sections-head h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 800;
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -0.015em;
+}
+.sections-head .meta {
+  font-size: var(--t-meta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.rubriche {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: var(--col-gap);
+  row-gap: var(--section-tight);
+  margin: 0 0 var(--section-tight);
+}
+.rubrica + .rubrica {
+  border-left: var(--rule-hair) solid var(--ink);
+  padding-left: var(--col-gap);
+}
+.rubrica .num {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rosso);
+}
+.rubrica .name {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 8px 0 8px;
+  letter-spacing: -0.015em;
+}
+.rubrica .name a { color: inherit; }
+.rubrica .by {
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin: 0;
+}
+.rubrica ul {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  border-top: var(--rule-hair) solid var(--ink);
+}
+.rubrica li {
+  padding: 10px 0;
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.92rem;
+}
+.rubrica li a { font-weight: 600; }
+.rubrica li a:hover { color: var(--rosso); }
+.rubrica li .n {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 1000px) {
+  .rubriche { grid-template-columns: 1fr 1fr; row-gap: 1.5rem; }
+  .rubrica + .rubrica { border-left: 0; padding-left: 0; }
+  .rubrica:nth-child(odd) {
+    border-right: var(--rule-hair) solid var(--ink);
+    padding-right: var(--col-gap);
+  }
+}
+@media (max-width: 600px) {
+  .rubriche { grid-template-columns: 1fr; }
+  .rubrica:nth-child(odd) { border-right: 0; padding-right: 0; }
+}
+
+/* === ARTICLE FEATURE (long-form 2-col + sidebar) === */
+.feature {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--col-gap-wide);
+  padding: var(--section-rhythm) 0 var(--section-rhythm);
+  border-top: var(--rule-thin) solid var(--ink);
+}
+.feature .article {
+  border-top: var(--rule-bold) solid var(--ink);
+  padding-top: 22px;
+}
+.feature .article .t-occhiello {
+  display: block;
+  margin-bottom: 14px;
+}
+.feature .article h2 {
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+  margin: 0 0 18px;
+  line-height: 1.08;
+  font-weight: 800;
+  font-variation-settings: "opsz" 48;
+  letter-spacing: -0.02em;
+}
+.feature .article .t-sommario {
+  margin: 0 0 30px;
+}
+.feature .article .body {
+  columns: 2;
+  column-gap: var(--col-gap-wide);
+  column-rule: var(--rule-hair) solid var(--ink-faint);
+}
+.feature .article .body p {
+  font-size: 0.97rem;
+  line-height: 1.55;
+  text-align: justify;
+  hyphens: auto;
+  margin: 0 0 0.8em;
+  color: var(--ink-soft);
+}
+.feature .article .body p:first-child::first-letter {
+  font-size: 4.2em;
+  font-weight: 800;
+  float: left;
+  line-height: 0.85;
+  margin: 0.05em 0.08em -0.1em 0;
+  color: var(--ink);
+  font-variation-settings: "opsz" 72;
+}
+.feature .sidebar {
+  background: var(--paper-shade);
+  border: var(--rule-thin) solid var(--ink);
+  padding: 24px;
+  align-self: start;
+}
+.feature .sidebar .t-occhiello {
+  display: block;
+  margin-bottom: 10px;
+}
+.feature .sidebar h3 {
+  margin: 0 0 18px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.feature .sidebar table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.feature .sidebar td {
+  padding: 11px 0;
+  border-bottom: var(--rule-hair) solid var(--ink);
+  font-size: 0.95rem;
+}
+.feature .sidebar td:last-child { text-align: right; font-weight: 700; }
+.feature .sidebar tr:last-child td {
+  border-bottom: 0;
+  padding-top: 14px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--rosso);
+}
+@media (max-width: 1000px) {
+  .feature { grid-template-columns: 1fr; }
+  .feature .article .body { columns: 1; }
+}
+
+/* === NEWSLETTER === */
+.newsletter {
+  border-top: var(--rule-black) solid var(--ink);
+  border-bottom: var(--rule-thin) solid var(--ink);
+  padding: clamp(28px, 3.5vw, 44px) 0;
+  margin: 0 0 var(--section-rhythm);
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--col-gap-wide);
+  align-items: center;
+}
+.newsletter h3 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+.newsletter p {
+  font-style: italic;
+  margin: 0;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+.newsletter form {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+.newsletter .field { flex: 1; }
+.newsletter label {
+  font-size: var(--t-meta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: block;
+}
+.newsletter input {
+  background: transparent;
+  border: 0;
+  border-bottom: var(--rule-thin) solid var(--ink);
+  font-family: var(--font);
+  font-size: 1rem;
+  padding: 4px 0;
+  width: 100%;
+  outline: none;
+  color: var(--ink);
+}
+.btn-rosso {
+  background: var(--rosso);
+  color: var(--paper);
+  border: 1.5px solid var(--rosso);
+  padding: 10px 20px;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-rosso:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  padding: 10px 20px;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+@media (max-width: 800px) {
+  .newsletter { grid-template-columns: 1fr; }
+  .newsletter form { flex-direction: column; align-items: stretch; }
+}
+
+/* === FOOTER === */
+.site-footer {
+  padding-block: 22px 32px;
+  border-top: var(--rule-thin) solid var(--ink);
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+.colophon-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: var(--col-gap);
+  margin-bottom: 18px;
+}
+@media (max-width: 800px) { .colophon-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .colophon-grid { grid-template-columns: 1fr; } }
+.colophon-grid h2 {
+  font-size: var(--t-meta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rosso);
+  margin: 0 0 10px;
+  border-bottom: var(--rule-hair) solid var(--ink);
+  padding-bottom: 6px;
+}
+.colophon-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.colophon-grid p { margin: 0; line-height: 1.55; }
+.colophon-grid em { color: var(--rosso); font-style: italic; font-weight: 700; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: var(--rule-hair) solid var(--ink);
+}
+.footer-bottom .colofone strong {
+  color: var(--ink); font-weight: 800; font-style: italic;
+}
+.footer-bottom .colofone em {
+  color: var(--rosso); font-style: italic; font-weight: 700;
+}
+.footer-bottom nav a { margin-left: 1rem; }
+.footer-bottom nav a:first-child { margin-left: 0; }
+
+/* === BREADCRUMBS === */
+.breadcrumbs {
+  font-size: var(--t-meta);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-block: 18px 12px;
+  border-bottom: var(--rule-hair) solid var(--ink);
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.breadcrumbs .sep { color: var(--ink-faint); }
+.breadcrumbs .current { color: var(--rosso); font-weight: 700; }
+.breadcrumbs a:hover { color: var(--rosso); }
+
+/* === PAGINATION === */
+.pagination {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 32px 0;
+  font-variant-numeric: tabular-nums;
+}
+.pagination .page-numbers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 12px;
+  border: var(--rule-hair) solid var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+.pagination .page-numbers:hover {
+  background: var(--ink); color: var(--paper);
+}
+.pagination .page-numbers.current {
+  background: var(--rosso);
+  border-color: var(--rosso);
+  color: var(--paper);
+}
+
+/* === ARTICLE / LONG-FORM === */
+.article-page {
+  padding-block: 24px 48px;
+}
+.article-page .article-head {
+  text-align: left;
+  border-top: var(--rule-black) solid var(--ink);
+  padding: 22px 0 18px;
+  border-bottom: var(--rule-thin) solid var(--ink);
+  margin-bottom: 28px;
+}
+.article-page .article-head h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  margin: 8px 0 12px;
+  font-variation-settings: "opsz" 60;
+  max-width: 22ch;
+}
+.article-page .article-head h1 em { font-style: italic; color: var(--rosso); }
+.article-page .article-head .by {
+  font-size: var(--t-meta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin: 14px 0 0;
+}
+.article-page .article-head .by em { color: var(--rosso); font-style: italic; }
+
+.article-body {
+  max-width: 45rem;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.calc3-calculator-page .article-body,
+.single-calculator__description.article-body { max-width: 720px; }
+/* AdSense slot vuoti su /en/: nasconde il "rectangle" 250px se non riempito */
+html[lang="en"] .calc3-ad-slot:not(:has(iframe)),
+html[lang="en"] .calc3-ad-slot ins.adsbygoogle:not([data-ad-status="filled"]) {
+  display: none;
+}
+
+/* Sitewide (2026-07-19): slot dichiarati UNFILLED da AdSense → collassa.
+   Solo data-ad-status="unfilled" (deciso da AdSense dopo il tentativo,
+   pratica sanzionata da Google): la riserva pre-fill resta intatta per
+   non reintrodurre il CLS. min-height è inline sul wrapper → !important. */
+.calc3-ad-slot:has(> ins.adsbygoogle[data-ad-status="unfilled"]) {
+  min-height: 0 !important;
+  margin-block: 0;
+}
+.calc3-ad-slot ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important; /* batte l'inline style display:inline-block dell'ins */
+}
+.article-body p { margin: 0 0 1em; text-align: justify; hyphens: auto; }
+.article-body p + p { text-indent: 1.2em; }
+.article-body p:first-of-type { text-indent: 0; }
+.article-body h2, .article-body h3 {
+  margin: 1.6em 0 0.6em;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.article-body h2 { font-size: 1.7rem; }
+.article-body h3 { font-size: 1.3rem; font-style: italic; font-weight: 600; }
+.article-body blockquote {
+  margin: 1.5em 0;
+  padding-left: 1.2em;
+  border-left: var(--rule-bold) solid var(--rosso);
+  font-style: italic;
+  color: var(--ink);
+}
+.article-body ul, .article-body ol { padding-left: 1.5em; margin: 0 0 1em; }
+.article-body code {
+  font-family: var(--font-mono);
+  background: var(--paper-shade);
+  padding: 2px 6px;
+  font-size: 0.95em;
+}
+.article-body img {
+  margin: 1.5em 0;
+  border: var(--rule-hair) solid var(--ink);
+}
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-variant-numeric: tabular-nums;
+}
+.article-body th, .article-body td {
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: var(--rule-hair) solid var(--ink);
+}
+.article-body th {
+  border-bottom: var(--rule-thin) solid var(--ink);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* === 404 === */
+.not-found {
+  text-align: center;
+  padding: 80px 0 60px;
+}
+.not-found .errcode {
+  font-size: clamp(6rem, 18vw, 12rem);
+  font-weight: 800;
+  font-variation-settings: "opsz" 72;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--rosso);
+  margin: 0;
+  font-variant-numeric: lining-nums;
+}
+.not-found h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  margin: 18px 0 10px;
+}
+.not-found p { font-style: italic; color: var(--ink-muted); margin-bottom: 24px; }
+.not-found .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* =====================================================
+   MOBILE TIGHTENING — review spazi dei blocchi su schermi piccoli
+   ===================================================== */
+
+/* Tablet & smaller (≤ 1000px) ---------------------------- */
+@media (max-width: 1000px) {
+  /* Masthead più compatto verticalmente */
+  .masthead { padding-top: 14px; }
+  .masthead-top {
+    gap: 6px 12px;
+    font-size: 0.65rem;
+    padding-bottom: 8px;
+  }
+
+  /* Nav: tools + form fanno wrap puliti */
+  .nav { gap: 12px; padding: 12px 0; }
+  .nav-tools { gap: 8px; flex-wrap: wrap; }
+  .nav-search { width: 100%; }
+  .nav-search input { width: 100%; min-width: 0; }
+
+  /* Hero: più aria fra blocchi quando stack */
+  .hero {
+    gap: var(--section-tight);
+    padding: var(--section-tight) 0;
+  }
+  .hero .lead-col {
+    padding-bottom: var(--section-tight);
+  }
+  .hero .lead-col .lead-title {
+    font-size: clamp(2rem, 6.5vw, 2.8rem);
+    margin-bottom: 16px;
+  }
+  .hero .by { margin-top: 22px; }
+
+  /* Side: padding-top quando diventa colonna sotto la macchina */
+  .side { padding-top: var(--section-tight); }
+  .top-callout { padding: 16px; margin-bottom: 18px; }
+
+  /* Sezioni: meno padding e respiri */
+  .sections-block {
+    padding: var(--section-tight) 0 0;
+    margin-bottom: var(--section-tight);
+  }
+  .sections-head {
+    gap: 8px;
+    padding-top: 14px;
+    margin-bottom: 22px;
+  }
+  .sections-head h2 { font-size: clamp(1.4rem, 4.5vw, 1.8rem); }
+
+  /* Rubriche: 2 col, padding ridotto.
+     Borders/padding intra-rubrica azzerati: usiamo solo il grid column-gap. */
+  .rubriche {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1.6rem;
+    row-gap: var(--section-tight);
+    margin-bottom: var(--section-tight);
+  }
+  .rubrica + .rubrica { border-left: 0; padding-left: 0; }
+  .rubrica:nth-child(odd) { border-right: 0; padding-right: 0; }
+  .rubrica .name { font-size: 1.15rem; }
+
+  /* Feature: padding e gap ridotti */
+  .feature {
+    gap: var(--section-tight);
+    padding: var(--section-tight) 0;
+  }
+  .feature .article { padding-top: 18px; }
+  .feature .article h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 14px; }
+  .feature .article .t-sommario { margin-bottom: 22px; }
+  .feature .sidebar { padding: 20px; }
+
+  /* Newsletter padding */
+  .newsletter {
+    padding: clamp(24px, 4vw, 36px) 0;
+    margin-bottom: var(--section-tight);
+    gap: 18px;
+  }
+  .newsletter h3 { font-size: clamp(1.3rem, 4vw, 1.6rem); }
+
+  /* Article-page (single calc / page / blog post) */
+  .article-page { padding: 18px 0 var(--section-tight); }
+  .article-head {
+    padding: 18px 0 16px;
+    margin-bottom: 22px;
+  }
+  .article-head h1 { font-size: clamp(1.7rem, 5.5vw, 2.4rem); margin: 6px 0 10px; }
+
+  /* 404 */
+  .not-found { padding: 48px 0 36px; }
+  .not-found h1 { font-size: 1.8rem; }
+}
+
+/* Phone (≤ 600px) -------------------------------------- */
+@media (max-width: 600px) {
+  /* Masthead: la riga top diventa mini-blocco centrato */
+  .masthead-top {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+  }
+  .masthead-top > span:nth-child(2) { font-size: 0.6rem; }
+  .nameplate { margin-top: 10px; }
+  .tagline { font-size: 0.92rem; margin: 8px 0 12px; }
+
+  /* Nav: stack di tutto, gap aria */
+  .nav { padding: 10px 0; gap: 10px; }
+  .nav-tools {
+    width: 100%;
+    justify-content: flex-start;
+    row-gap: 10px;
+  }
+  .lang-switch__menu { right: auto; left: 0; }
+
+  /* Hero: padding più stretto laterale già nel paper */
+  .hero { padding: 32px 0 28px; gap: 32px; }
+  .hero .lead-col { padding-bottom: 28px; }
+  .hero .lead-col .lead-title { font-size: clamp(1.9rem, 8vw, 2.4rem); line-height: 1.05; }
+  .hero .lead-col .t-occhiello { margin-bottom: 14px; }
+  .hero .lead-col .t-sommario { font-size: 1rem; line-height: 1.5; }
+  .hero .by { margin-top: 18px; padding-top: 12px; }
+
+  /* Macchina: ombra più discreta + width safe */
+  .machine {
+    max-width: 100%;
+    padding: 14px 14px 18px;
+    box-shadow:
+      0 1px 0 #fff inset,
+      0 0 0 1px var(--ink-faint) inset,
+      4px 4px 0 var(--ink);
+  }
+  .machine-caption { font-size: 0.8rem; padding: 0 6px; }
+
+  /* Spalla destra: niente padding-top duplicato + più aria */
+  .side { padding-top: 24px; }
+  .side .item { padding: 12px 0; }
+  .side .item h3,
+  .side .item h4 { font-size: 1rem; }
+
+  /* Sezioni: rubriche full width, articolo lungo respira */
+  .rubriche { grid-template-columns: 1fr; row-gap: 22px; }
+  .rubrica + .rubrica,
+  .rubrica:nth-child(odd) {
+    padding-left: 0;
+    padding-right: 0;
+    border-left: 0;
+    border-right: 0;
+    border-top: var(--rule-hair) solid var(--ink);
+    padding-top: 22px;
+  }
+  .rubrica .name { font-size: 1.2rem; }
+  .rubrica ul { margin-top: 14px; padding-top: 12px; }
+
+  .sections-head h2 { font-size: 1.4rem; line-height: 1.15; }
+  .sections-head .meta { font-size: 0.62rem; }
+
+  /* Feature: padding e tipografia */
+  .feature .article h2 { font-size: 1.5rem; line-height: 1.2; }
+  .feature .article .body { font-size: 0.95rem; }
+  .feature .sidebar { padding: 18px; }
+  .feature .sidebar h3 { font-size: 1.2rem; margin-bottom: 14px; }
+
+  /* Newsletter: campo + bottone full width, padding minore */
+  .newsletter { padding: 24px 0; gap: 14px; }
+  .newsletter h3 { font-size: 1.3rem; }
+  .newsletter form { flex-direction: column; gap: 12px; }
+  .newsletter button { width: 100%; }
+
+  /* Footer: gap fra colonne e padding (mantengo padding-block, niente shorthand) */
+  .site-footer { padding-block: 32px 24px; }
+  .colophon-grid { gap: 28px; margin-bottom: 22px; }
+  .colophon-grid h2 { font-size: 0.66rem; }
+
+  /* Footer-bottom: centro testo + nav su mobile */
+  .footer-bottom {
+    font-size: 0.78rem;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .footer-bottom nav a { margin-left: 0; margin-right: 1rem; }
+  .footer-bottom nav a:last-child { margin-right: 0; }
+
+  /* Article-page: margini meno aggressivi */
+  .article-page { padding: 12px 0 36px; }
+  .article-head { padding: 16px 0 14px; margin-bottom: 18px; }
+  .article-head h1 { font-size: clamp(1.6rem, 6vw, 2rem); }
+  .article-head .t-sommario { font-size: 1rem; }
+
+  /* Article-body: line-length comoda */
+  .article-body { font-size: 1.02rem; line-height: 1.6; }
+  .article-body p { margin-bottom: 0.9em; }
+
+  /* 404: codice ridotto */
+  .not-found { padding: 36px 0 32px; }
+  .not-found .errcode { font-size: clamp(4.5rem, 22vw, 7rem); }
+  .not-found h1 { font-size: 1.5rem; }
+
+  /* Breadcrumbs: margin */
+  .breadcrumbs { padding: 14px 0 10px; gap: 6px; font-size: 0.62rem; }
+
+  /* Drop-cap: leggermente più piccolo */
+  .dropcap::first-letter,
+  .article-body.dropcap p:first-of-type::first-letter,
+  .t-corpo.dropcap p:first-of-type::first-letter {
+    font-size: 3.6em;
+  }
+}
+
+/* Phone XS (≤ 380px) ----------------------------------- */
+@media (max-width: 380px) {
+  .nameplate { font-size: clamp(2rem, 9vw, 2.6rem); letter-spacing: -0.025em; }
+  .nav-search input { font-size: 0.92rem; }
+  .lang-switch__toggle,
+  .theme-toggle,
+  .menu-toggle { font-size: 0.72rem; padding: 4px 8px; }
+  .machine .keys { gap: 5px; }
+  .machine .key { height: 36px; font-size: 13px; }
+  .machine .display { font-size: 26px; padding: 10px 12px; }
+}
+
+/* --------------------------------------------------------------
+   Pagine legali (privacy / cookie) e Contatti — layout largo
+   -------------------------------------------------------------- */
+.page-id-1951 .article-body,
+.page-id-1952 .article-body,
+.page-id-1953 .article-body {
+  max-width: 72rem;
+}
+
+/* Widget iubenda — uniformazione con il tema "newspaper" */
+.page-id-1952 .article-body,
+.page-id-1953 .article-body {
+  background: var(--paper);
+}
+/* Reset aggressivo: tutti i div/aside/section del widget perdono il
+   background bianco e qualsiasi shadow/card visiva (selettori wildcard
+   per intercettare le classi iniettate dal loader iubenda) */
+.article-body .iubenda-embed,
+.article-body .iubenda-embed *,
+.article-body div[class*="iub"],
+.article-body div[id*="iub"],
+.article-body section[class*="iub"],
+.article-body aside[class*="iub"],
+.article-body main[class*="iub"],
+.article-body [id="iubenda_policy"],
+.article-body [id="iubenda_policy"] *,
+.article-body [class*="iubenda_policy"],
+.article-body [class*="iubenda_policy"] * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border-color: var(--paper-shade) !important;
+  border-radius: 0 !important;
+  font-family: inherit !important;
+  color: var(--ink) !important;
+}
+/* Forza fluid full-width sul container e content */
+.article-body .iubenda-embed,
+.article-body div[class*="iub_container"],
+.article-body div[class*="iub_content"],
+.article-body div[class*="iub_policy"],
+.article-body [id="iubenda_policy"] {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+/* Nascondi TOC/Sommario laterale (qualsiasi variante usata dal loader) */
+.article-body [class*="summary_index"],
+.article-body [class*="iub_summary"],
+.article-body [class*="iub-summary"],
+.article-body aside[class*="summary"],
+.article-body .iub_summary,
+.article-body .iub_summary_index,
+.article-body .iub_summary_index_container,
+.article-body .iubenda_policy_summary,
+.article-body .iub-toc {
+  display: none !important;
+}
+/* Disabilita layout 2 colonne (grid/flex) del widget */
+.article-body div[class*="iub_container"],
+.article-body div[class*="iub_policy"],
+.article-body [id="iubenda_policy"] {
+  display: block !important;
+  grid-template-columns: 1fr !important;
+}
+/* Heading interni: scala compatibile col tema */
+.article-body [class*="iub_"] h1,
+.article-body [class*="iub_"] h2,
+.article-body [class*="iub_"] h3 {
+  font-family: inherit !important;
+  color: var(--ink) !important;
+  letter-spacing: -0.015em !important;
+  font-weight: 800 !important;
+}
+.article-body [class*="iub_"] h1 { font-size: 1.9rem !important; margin: 1.4em 0 0.5em !important; }
+.article-body [class*="iub_"] h2 { font-size: 1.5rem !important; margin: 1.4em 0 0.5em !important; }
+.article-body [class*="iub_"] h3 { font-size: 1.2rem !important; margin: 1.2em 0 0.4em !important; font-style: italic; }
+.article-body [class*="iub_"] p,
+.article-body [class*="iub_"] li {
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+  text-align: left !important;
+}
+/* Iframe fallback (se il widget viene servito come iframe) */
+.article-body iframe.iub-iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 720px;
+  border: 0;
+  background: transparent;
+}
+
+/* Contact form (post 1951) — replica visiva del pattern di prod */
+.article-body form[action=""] {
+  margin: 1.5em auto 0;
+  max-width: 36rem;
+  display: block;
+}
+.article-body form[action=""] p {
+  margin: 0 0 1em;
+  text-align: left;
+  text-indent: 0;
+}
+.article-body form[action=""] label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.35em;
+  color: var(--ink);
+}
+.article-body form[action=""] input[type="text"],
+.article-body form[action=""] input[type="email"],
+.article-body form[action=""] textarea {
+  width: 100%;
+  padding: 0.65em 0.8em;
+  border: var(--rule-hair) solid var(--ink);
+  background: var(--paper, #fbfaf3);
+  font: inherit;
+  color: var(--ink);
+  box-sizing: border-box;
+  border-radius: 0;
+}
+.article-body form[action=""] textarea {
+  resize: vertical;
+  min-height: 7em;
+}
+.article-body form[action=""] input:focus,
+.article-body form[action=""] textarea:focus {
+  outline: 2px solid var(--rosso);
+  outline-offset: 1px;
+}
+.article-body form[action=""] button[type="submit"] {
+  background: var(--ink);
+  color: var(--paper, #fbfaf3);
+  border: 0;
+  padding: 0.75em 1.6em;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.article-body form[action=""] button[type="submit"]:hover {
+  background: var(--rosso);
+}
+.article-body .contact-success {
+  margin: 0 auto 1.5em;
+  max-width: 36rem;
+  padding: 1em 1.2em;
+  border-left: var(--rule-bold) solid var(--rosso);
+  background: rgba(0, 0, 0, 0.03);
+}
+
+/* ============================================================
+   IUBENDA Cookie Solution — restyle "Il Quotidiano"
+   Carta crema, inchiostro nero, rosso testata. Niente radius.
+   ============================================================ */
+
+/* Banner principale + tab flottante + Trust Project button */
+#iubenda-cs-banner,
+#iubenda-cs-banner .iubenda-cs-container,
+#iubenda-cs-banner .iubenda-cs-rationale,
+#iubenda-cs-banner .iubenda-cs-content,
+.iubenda-cs-default-floating-tab,
+.iubenda-tp-btn {
+  background: var(--paper) !important;
+  background-color: var(--paper) !important;
+  color: var(--ink) !important;
+  border-color: var(--ink) !important;
+  font-family: var(--font) !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 var(--ink) !important;
+}
+
+/* Bordo cornice */
+#iubenda-cs-banner {
+  border: var(--rule-thin) solid var(--ink) !important;
+}
+
+/* Testo: tutti gli elementi figli ereditano ink */
+#iubenda-cs-banner p,
+#iubenda-cs-banner span,
+#iubenda-cs-banner div,
+#iubenda-cs-banner .iubenda-cs-content *,
+#iubenda-cs-banner .iubenda-cs-rationale * {
+  color: var(--ink) !important;
+  font-family: var(--font) !important;
+}
+
+/* Titolo del banner: in maiuscolo spaziato come occhiello */
+#iubenda-cs-banner .iubenda-cs-rationale h2,
+#iubenda-cs-banner .iubenda-cs-rationale h3,
+#iubenda-cs-banner .iubenda-cs-rationale .iub-banner-title,
+#iubenda-cs-banner .iub-banner-title {
+  font-family: var(--font) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--ink) !important;
+}
+
+/* Link interni al banner: rosso con underline */
+#iubenda-cs-banner a {
+  color: var(--rosso) !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 2px !important;
+  border-bottom: 0 !important;
+}
+#iubenda-cs-banner a:hover {
+  color: var(--rosso-deep) !important;
+}
+
+/* Pulsante primario "Accetta" — rosso pieno, no radius */
+#iubenda-cs-banner .iubenda-cs-accept-btn,
+#iubenda-cs-banner .iubenda-cs-btn-primary,
+.iubenda-cs-accept-btn,
+.iubenda-cs-btn-primary {
+  background: var(--rosso) !important;
+  background-color: var(--rosso) !important;
+  color: var(--paper) !important;
+  border: 1.5px solid var(--rosso) !important;
+  border-radius: 0 !important;
+  font-family: var(--font) !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  padding: 10px 22px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+#iubenda-cs-banner .iubenda-cs-accept-btn:hover,
+#iubenda-cs-banner .iubenda-cs-btn-primary:hover {
+  background: var(--ink) !important;
+  background-color: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--paper) !important;
+}
+
+/* Pulsanti secondari "Personalizza" e "Rifiuta" — ghost ink */
+#iubenda-cs-banner .iubenda-cs-customize-btn,
+#iubenda-cs-banner .iubenda-cs-reject-btn,
+#iubenda-cs-banner .iubenda-cs-btn-secondary,
+.iubenda-cs-customize-btn,
+.iubenda-cs-reject-btn,
+.iubenda-cs-btn-secondary {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+  border-radius: 0 !important;
+  font-family: var(--font) !important;
+  font-weight: 700 !important;
+  font-size: 0.95rem !important;
+  padding: 10px 22px !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  box-shadow: none !important;
+}
+#iubenda-cs-banner .iubenda-cs-customize-btn:hover,
+#iubenda-cs-banner .iubenda-cs-reject-btn:hover,
+#iubenda-cs-banner .iubenda-cs-btn-secondary:hover {
+  background: var(--ink) !important;
+  background-color: var(--ink) !important;
+  color: var(--paper) !important;
+}
+
+/* X di chiusura banner */
+#iubenda-cs-banner .iubenda-cs-close-btn,
+#iubenda-cs-banner .iubenda-cs-close-btn * {
+  color: var(--ink-muted) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+#iubenda-cs-banner .iubenda-cs-close-btn:hover {
+  color: var(--rosso) !important;
+}
+
+/* Tab flottante "Le tue preferenze sui cookie" */
+.iubenda-cs-default-floating-tab {
+  border: var(--rule-thin) solid var(--ink) !important;
+  font-weight: 700 !important;
+  font-size: 0.85rem !important;
+  letter-spacing: 0.04em !important;
+}
+.iubenda-cs-default-floating-tab:hover {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+}
+
+/* Pannello preferenze (modal full-screen "Personalizza scelte") */
+#iubenda-iframe,
+#iubenda-iframe iframe,
+.iubenda-tp-modal,
+.iubenda-tp-modal .iubenda-tp-modal__container {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-radius: 0 !important;
+}
+
+/* Toggle switch per le categorie cookie: usa ink/rosso */
+#iubenda-cs-banner input[type="checkbox"],
+.iubenda-tp-modal input[type="checkbox"] {
+  accent-color: var(--rosso) !important;
+}
+
+/* Mobile: rimuovi shadow extra che può tagliare il viewport */
+@media (max-width: 600px) {
+  #iubenda-cs-banner,
+  .iubenda-cs-default-floating-tab {
+    box-shadow: 3px 3px 0 var(--ink) !important;
+  }
+}
+
+/* ============================================================
+   Share buttons + Embed widget — stile newspaper "Quotidiano"
+   Colori hardcoded per evitare l'inversione del dark mode (--paper
+   diventa scuro in [data-theme="dark"], il che rendeva i bottoni
+   neri anche su sfondo crema globale). Le override dark sono
+   esplicite più sotto.
+   ============================================================ */
+
+.calc3-article-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 16px 0 24px;
+}
+.calc3-share-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #0e0d0c;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  background: #f5efe1;
+  color: #0e0d0c;
+  padding: 0;
+}
+.calc3-share-btn:hover { transform: translateY(-2px); }
+.calc3-share-btn--facebook:hover { background: #1877f2; color: #fff; border-color: #1877f2; }
+.calc3-share-btn--twitter:hover  { background: #1da1f2; color: #fff; border-color: #1da1f2; }
+.calc3-share-btn--whatsapp:hover { background: #25d366; color: #fff; border-color: #25d366; }
+.calc3-share-btn--telegram:hover { background: #0088cc; color: #fff; border-color: #0088cc; }
+.calc3-share-btn--copy:hover     { background: #b22320; color: #fff; border-color: #b22320; }
+
+[data-theme="dark"] .calc3-share-btn {
+  background: #15140f;
+  color: #f1ead9;
+  border-color: #f1ead9;
+}
+
+/* ── Embed widget ───────────────────────────────────────────── */
+
+.calc3-embed-widget {
+  margin: 16px 0;
+  border: 1px solid #0e0d0c;
+  border-radius: 0;
+  overflow: hidden;
+  background: #fbf6e9;
+}
+.calc3-embed-widget__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  background: #f5efe1;
+  color: #0e0d0c;
+  border-bottom: 1px solid #0e0d0c;
+  cursor: pointer;
+  user-select: none;
+}
+.calc3-embed-widget__header h3 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #0e0d0c;
+}
+.calc3-embed-widget__toggle {
+  transition: transform 0.25s ease;
+  color: #0e0d0c;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.calc3-embed-widget__toggle--open { transform: rotate(180deg); }
+.calc3-embed-widget__body {
+  display: none;
+  padding: 1rem;
+  background: #fbf6e9;
+}
+.calc3-embed-widget__body--open { display: block; }
+.calc3-embed-widget__desc {
+  font-size: 0.92rem;
+  color: #2b2724;
+  margin: 0 0 0.6rem;
+  line-height: 1.45;
+}
+.calc3-embed-widget__code {
+  width: 100%;
+  min-height: 70px;
+  padding: 0.65rem 0.75rem;
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  font-size: 0.78rem;
+  background: #fff;
+  border: 1px solid #0e0d0c;
+  border-radius: 0;
+  color: #0e0d0c;
+  resize: vertical;
+  box-sizing: border-box;
+}
+.calc3-embed-widget__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+  flex-wrap: wrap;
+}
+.calc3-embed-widget__copy {
+  font-family: inherit;
+}
+.calc3-embed-widget__actions a {
+  color: #b22320;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+.calc3-embed-widget__actions a:hover { text-decoration: underline; }
+
+[data-theme="dark"] .calc3-embed-widget {
+  background: #1a1810;
+  border-color: #f1ead9;
+}
+[data-theme="dark"] .calc3-embed-widget__header {
+  background: #15140f;
+  border-color: #f1ead9;
+  color: #f1ead9;
+}
+[data-theme="dark"] .calc3-embed-widget__header h3,
+[data-theme="dark"] .calc3-embed-widget__toggle { color: #f1ead9; }
+[data-theme="dark"] .calc3-embed-widget__body { background: #1a1810; }
+[data-theme="dark"] .calc3-embed-widget__desc { color: #d8d0bf; }
+[data-theme="dark"] .calc3-embed-widget__code {
+  background: #15140f;
+  border-color: #f1ead9;
+  color: #f1ead9;
+}
+
+/* ============================================================
+   Comments — newspaper paper styling for #respond + .comment-list
+   Default WP markup (comment_form() + wp_list_comments()).
+   ============================================================ */
+#respond {
+  max-width: 720px;
+  margin: var(--section-rhythm, 56px) auto 0;
+  padding-top: clamp(20px, 3vw, 32px);
+  border-top: var(--rule-bold) solid var(--ink);
+  font-family: var(--font);
+  color: var(--ink);
+}
+#respond #reply-title {
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.5rem;
+  color: var(--ink);
+}
+#respond #reply-title small {
+  font-weight: 400;
+  font-size: 0.7em;
+  font-style: italic;
+  color: var(--ink-muted);
+  margin-left: 0.6em;
+}
+#respond .logged-in-as,
+#respond .comment-notes,
+#respond .must-log-in {
+  font-style: italic;
+  color: var(--ink-muted);
+  font-size: var(--t-corpo-sm, 0.9375rem);
+  line-height: 1.5;
+  margin: 0.4rem 0 1.2rem;
+}
+#respond .logged-in-as a,
+#respond .comment-notes a,
+#respond .must-log-in a {
+  color: var(--rosso);
+  text-decoration: none;
+  font-style: normal;
+  font-weight: 600;
+}
+#respond .logged-in-as a:hover,
+#respond .comment-notes a:hover,
+#respond .must-log-in a:hover { text-decoration: underline; }
+#respond .required-field-message,
+#respond .required { color: var(--rosso); font-weight: 700; }
+#respond .comment-form-comment label,
+#respond .comment-form-author label,
+#respond .comment-form-email label,
+#respond .comment-form-url label {
+  display: block;
+  margin: 0 0 6px;
+  font-family: var(--font);
+  font-size: var(--t-meta, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+#respond .comment-form-comment,
+#respond .comment-form-author,
+#respond .comment-form-email,
+#respond .comment-form-url {
+  margin-bottom: 1.2rem;
+}
+#respond textarea#comment {
+  width: 100%;
+  min-height: 140px;
+  padding: 12px 16px;
+  background: var(--paper-bright);
+  border: var(--rule-thin) solid var(--ink);
+  border-radius: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--ink);
+  box-sizing: border-box;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s;
+}
+#respond textarea#comment:focus { border-color: var(--rosso); box-shadow: none; }
+#respond input[type="text"],
+#respond input[type="email"],
+#respond input[type="url"] {
+  width: 100%;
+  padding: 8px 0;
+  background: transparent;
+  border: none;
+  border-bottom: var(--rule-thin) solid var(--ink);
+  border-radius: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  color: var(--ink);
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s;
+}
+#respond input[type="text"]:focus,
+#respond input[type="email"]:focus,
+#respond input[type="url"]:focus { border-bottom-color: var(--rosso); }
+#respond input::placeholder { color: var(--ink-faint); font-style: italic; }
+#respond .comment-form-cookies-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 1rem 0 1.2rem;
+  font-size: var(--t-corpo-sm, 0.9375rem);
+  font-style: italic;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+#respond .comment-form-cookies-consent input[type="checkbox"] {
+  flex-shrink: 0;
+  margin-top: 4px;
+  accent-color: var(--rosso);
+  width: auto;
+}
+#respond .comment-form-cookies-consent label {
+  font-style: italic;
+  color: var(--ink-muted);
+  margin: 0;
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 400;
+  font-size: inherit;
+}
+#respond .form-submit { margin-top: 1.4rem; }
+#respond .form-submit input[type="submit"],
+#respond .form-submit #submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: var(--rosso);
+  color: var(--paper);
+  border: 1.5px solid var(--rosso);
+  border-radius: 0;
+  cursor: pointer;
+  min-height: 42px;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: none;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+#respond .form-submit input[type="submit"]:hover,
+#respond .form-submit #submit:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+/* === Comment list === */
+.comment-list,
+.comments-area .comment-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--section-tight, 36px) 0 0;
+  max-width: 720px;
+  border-top: var(--rule-thin) solid var(--ink);
+  font-family: var(--font);
+}
+.comment-list .comment,
+.comment-list .pingback,
+.comment-list .trackback {
+  list-style: none;
+  border-bottom: var(--rule-hair) solid var(--ink-faint);
+  padding: clamp(20px, 3vw, 28px) 0;
+}
+.comment-list .comment .comment-body,
+.comment-list .pingback .comment-body { color: var(--ink); }
+.comment-list .comment.bypostauthor > .comment-body {
+  border-left: 3px solid var(--rosso);
+  padding-left: 1rem;
+}
+.comment-list .comment-author {
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin: 0 0 0.2rem;
+}
+.comment-list .comment-author cite { font-style: normal; }
+.comment-list .comment-author .says { color: var(--ink-muted); font-style: italic; font-weight: 400; }
+.comment-list .comment-author img.avatar {
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 12px;
+}
+.comment-list .comment-meta,
+.comment-list .comment-metadata {
+  font-size: var(--t-meta, 0.72rem);
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 0.6rem;
+}
+.comment-list .comment-meta a,
+.comment-list .comment-metadata a { color: var(--ink-muted); text-decoration: none; }
+.comment-list .comment-meta a:hover,
+.comment-list .comment-metadata a:hover { color: var(--rosso); }
+.comment-list .comment-content { margin: 0.4rem 0 0.8rem; }
+.comment-list .comment-content p { line-height: 1.65; color: var(--ink-soft); margin: 0 0 0.8em; }
+.comment-list .comment-content p:last-child { margin-bottom: 0; }
+.comment-list .reply { margin-top: 0.4rem; }
+.comment-list .comment-reply-link,
+.comment-list .comment-edit-link {
+  display: inline-block;
+  font-family: var(--font);
+  font-size: var(--t-meta, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rosso);
+  text-decoration: none;
+  margin-right: 0.8rem;
+}
+.comment-list .comment-reply-link:hover,
+.comment-list .comment-edit-link:hover { text-decoration: underline; color: var(--rosso-deep); }
+.comment-list .children {
+  list-style: none;
+  padding-left: clamp(16px, 3vw, 32px);
+  border-left: var(--rule-hair) solid var(--ink-faint);
+  margin-top: var(--section-tight, 32px);
+}
+.comments-area .no-comments {
+  font-style: italic;
+  color: var(--ink-muted);
+  padding: 1rem 0;
+  max-width: 720px;
+}
+.comments-title,
+.comments-area > h2,
+.comments-area > h3 {
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  letter-spacing: -0.015em;
+  margin: var(--section-rhythm, 56px) 0 0.6rem;
+  padding-top: clamp(20px, 3vw, 32px);
+  border-top: var(--rule-bold) solid var(--ink);
+  max-width: 720px;
+  color: var(--ink);
+}
+
+/* Pagination commenti (older/newer) */
+.comment-navigation .nav-links a,
+.comments-pagination .page-numbers {
+  font-family: var(--font);
+  font-size: var(--t-meta, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rosso);
+  text-decoration: none;
+  margin-right: 0.8rem;
+}
+
+@media (max-width: 480px) {
+  #respond { margin-top: 32px; padding-top: 16px; }
+  #respond textarea#comment { min-height: 120px; padding: 10px 12px; }
+  .comment-list .comment { padding: 18px 0; }
+  .comment-list .children { padding-left: 12px; margin-top: 18px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   REMEDIATION 2026-08-13
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Domande correlate calculator → calc_answer (single-calculator.php) */
+.calc3-related-answers {
+  max-width: 720px;
+  margin: 32px auto 0;
+  padding-top: 20px;
+  border-top: var(--rule-thin) solid var(--ink);
+}
+.calc3-related-answers__title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.calc3-related-answers__list { list-style: none; margin: 0; padding: 0; }
+.calc3-related-answers__item {
+  padding: 7px 0;
+  border-bottom: var(--rule-hair) solid var(--ink);
+}
+.calc3-related-answers__item:last-child { border-bottom: 0; }
+.calc3-related-answers__item a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.calc3-related-answers__item a:hover { color: var(--rosso); }
+
+/* CTA autore: stretched link, tutta l'aside cliccabile (dead click 80-93%).
+   L'aside ha position:relative inline in single.php. */
+.rn-author-cta { cursor: pointer; }
+.rn-author-cta .rn-cta-btn::after { content: ""; position: absolute; inset: 0; }
+
+/* CTA calcolatore correlato nei post_content: click delegato in theme.js */
+.calc3-related-calculator-cta { cursor: pointer; }
+
+/* Tabelle nelle guide: scroll orizzontale interno invece di overflow di pagina su mobile */
+.article-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Fix overflow orizzontale mobile su /calcolatori/ (audit 2026-08-17, applicato 2026-08-23):
+   voci t-meta dell'indice alfabetico (columns:2, ~159px/colonna) non comprimibili sotto 640px. */
+@media (max-width: 639.98px) {
+  .alpha-list .t-meta { display: none; }
+}
+
+/* Newsletter (2026-09-18) */
+.calc3q-nl{margin:2.5rem 0}
+.calc3q-nl__row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.75rem 0}
+.calc3q-nl__row input[type=email]{flex:1 1 15rem;min-width:0;padding:.6rem .7rem;border:1px solid currentColor;background:transparent;font:inherit;border-radius:2px}
+.calc3q-nl__btn{padding:.6rem 1.2rem;border:0;cursor:pointer;font:inherit;font-weight:600;background:#8b2118;color:#f5efe1;border-radius:2px}
+.calc3q-nl__btn:hover{opacity:.9}
+.calc3q-nl__privacy{display:flex;gap:.5rem;align-items:flex-start;font-size:.82rem;line-height:1.4;margin-top:.4rem}
+.calc3q-nl__privacy input{margin-top:.2rem;flex:0 0 auto}
+.calc3q-nl__msg{padding:.5rem .7rem;border-left:3px solid;font-size:.9rem;margin:0 0 .75rem}
+.calc3q-nl__msg--ok{border-color:#2d6a4f}
+.calc3q-nl__msg--err{border-color:#8b2118}
+@media(max-width:480px){.calc3q-nl__row input[type=email],.calc3q-nl__btn{flex:1 1 100%}}
+
+/* ============================================================
+   CALCULATOR — normalizer per CPT calculator legacy (calc3 markup)
+   Bridge variabili --calc3-* → newspaper tokens.
+   Scoped a .calc3-calculator-main / .single-calculator__widget.
+   ============================================================ */
+
+:root {
+  --calc3-color-brand:        var(--rosso);
+  --calc3-color-brand-light:  var(--rosso);
+  --calc3-color-base:         var(--rosso);
+  --calc3-color-accent:       var(--ink);
+  --calc3-color-accent-cyan:  var(--ink);
+  --calc3-color-bg:           var(--paper);
+  --calc3-color-surface:      var(--paper-bright);
+  --calc3-color-surface-alt:  var(--paper-shade);
+  --calc3-color-border:       var(--ink);
+
+  --calc3-text-color:         var(--ink);
+  --calc3-text-muted:         var(--ink-muted);
+  --calc3-text-color-inverse: var(--paper);
+
+  --calc3-color-success: #1f5e2e;
+  --calc3-color-warning: #a85d10;
+  --calc3-color-error:   var(--rosso);
+
+  --calc3-font-heading: var(--font);
+  --calc3-font-body:    var(--font);
+  --calc3-font-mono:    var(--font-mono);
+
+  --calc3-spacing-xs: 0.4rem;
+  --calc3-spacing-sm: 0.8rem;
+  --calc3-spacing-md: 1.2rem;
+  --calc3-spacing-lg: 1.8rem;
+  --calc3-spacing-xl: 2.4rem;
+
+  --calc3-radius-sm: 0;
+  --calc3-radius-md: 0;
+  --calc3-radius-lg: 0;
+  --calc3-radius-xl: 0;
+
+  --calc3-shadow-sm: none;
+  --calc3-shadow-md: 4px 4px 0 var(--ink);
+  --calc3-shadow-lg: 6px 6px 0 var(--ink);
+}
+
+/* === container flat (newspaper) === */
+.calc3-calculator-main,
+.single-calculator__widget {
+  color: var(--ink);
+  background: transparent;
+  font-family: var(--font);
+}
+
+.calc3-calculator-main > div:not(.calc3-article-share),
+.calc3-calculator-main .vsc-calculator-vintage-container {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: clamp(0.5rem, 2vw, 1.5rem) 0 !important;
+  color: var(--ink);
+}
+
+.calc3-calculator-main .container {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  padding: 0 !important;
+  max-width: none !important;
+}
+
+/* === Typography === */
+.calc3-calculator-main h1,
+.calc3-calculator-main h2,
+.calc3-calculator-main h3,
+.calc3-calculator-main h4,
+.single-calculator__widget h1,
+.single-calculator__widget h2,
+.single-calculator__widget h3,
+.single-calculator__widget h4 {
+  font-family: var(--font) !important;
+  color: var(--ink) !important;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 36;
+}
+.calc3-calculator-main h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 .6rem; }
+.calc3-calculator-main h2 { font-size: clamp(1.3rem, 2.5vw, 1.6rem); margin: 0 0 .5rem; }
+.calc3-calculator-main h3 { font-size: 1.2rem; margin: 0 0 .4rem; }
+
+.calc3-calculator-main p,
+.calc3-calculator-main span,
+.calc3-calculator-main li,
+.calc3-calculator-main .description {
+  color: var(--ink-soft) !important;
+  line-height: 1.55;
+}
+
+.calc3-calculator-main label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+  font-size: var(--t-meta);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted) !important;
+  font-family: var(--font);
+}
+
+/* === Inputs (bottom-border only, newspaper style) === */
+.calc3-calculator-main input[type="text"],
+.calc3-calculator-main input[type="number"],
+.calc3-calculator-main input[type="email"],
+.calc3-calculator-main input[type="tel"],
+.calc3-calculator-main input[type="date"],
+.calc3-calculator-main input[type="url"],
+.calc3-calculator-main input[type="search"],
+.calc3-calculator-main select,
+.calc3-calculator-main textarea {
+  width: 100%;
+  padding: 8px 0 !important;
+  border: none !important;
+  border-bottom: var(--rule-thin) solid var(--ink) !important;
+  border-radius: 0 !important;
+  font-size: 1rem;
+  font-family: var(--font);
+  background-color: transparent !important;
+  color: var(--ink) !important;
+  box-sizing: border-box;
+  font-variant-numeric: tabular-nums lining-nums;
+  height: auto;
+  outline: none;
+}
+.calc3-calculator-main input:focus,
+.calc3-calculator-main select:focus,
+.calc3-calculator-main textarea:focus {
+  border-bottom-color: var(--rosso) !important;
+  box-shadow: none !important;
+}
+.calc3-calculator-main input::placeholder {
+  color: var(--ink-faint) !important;
+  font-style: italic;
+}
+
+.calc3-calculator-main textarea {
+  border: var(--rule-hair) solid var(--ink) !important;
+  padding: 10px 12px !important;
+  background-color: var(--paper-bright) !important;
+  min-height: 90px;
+}
+
+.calc3-calculator-main select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23b22320' d='M6 9L1 4h10z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 4px center !important;
+  padding-right: 28px !important;
+}
+
+.calc3-calculator-main input[type="number"]::-webkit-outer-spin-button,
+.calc3-calculator-main input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none; margin: 0;
+}
+.calc3-calculator-main input[type="number"] { -moz-appearance: textfield; }
+
+.calc3-calculator-main input[type="radio"],
+.calc3-calculator-main input[type="checkbox"] {
+  accent-color: var(--rosso);
+  width: auto;
+}
+
+/* === Form layout === */
+.calc3-calculator-main .form-group,
+.calc3-calculator-main .calc-input-group,
+.calc3-calculator-main .calc-field,
+.calc3-calculator-main .form-row {
+  margin-bottom: 1.25rem;
+}
+
+/* === Buttons (rosso, newspaper) === */
+.calc3-calculator-main .button-group,
+.calc3-calculator-main .calc-button-group,
+.calc3-calculator-main .form-buttons,
+.calc3-calculator-main .calc-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.calc3-calculator-main button,
+.calc3-calculator-main input[type="submit"],
+.calc3-calculator-main input[type="button"],
+.calc3-calculator-main .btn,
+.calc3-calculator-main .calc-btn,
+.calc3-calculator-main .btn-calculate,
+.single-calculator__widget button,
+.single-calculator__widget input[type="submit"],
+.single-calculator__widget input[type="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 22px !important;
+  font-family: var(--font);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border: 1.5px solid var(--rosso) !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+  min-height: 42px;
+  background: var(--rosso) !important;
+  color: var(--paper) !important;
+  box-shadow: none !important;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.calc3-calculator-main button:hover,
+.calc3-calculator-main input[type="submit"]:hover,
+.calc3-calculator-main .btn:hover,
+.calc3-calculator-main .calc-btn:hover,
+.single-calculator__widget button:hover,
+.single-calculator__widget input[type="submit"]:hover {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+}
+
+.calc3-calculator-main button:disabled,
+.calc3-calculator-main .btn:disabled {
+  opacity: 0.45; cursor: not-allowed;
+}
+
+/* Secondary / reset */
+.calc3-calculator-main .btn-clear,
+.calc3-calculator-main .btn-cancella,
+.calc3-calculator-main .btn-reset,
+.calc3-calculator-main .btn-secondary,
+.calc3-calculator-main button.secondary,
+.calc3-calculator-main .calc-btn-warning,
+.calc3-calculator-main button[type="reset"] {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+  padding: 10px 22px !important;
+  font-weight: 700;
+}
+.calc3-calculator-main .btn-clear:hover,
+.calc3-calculator-main .btn-reset:hover,
+.calc3-calculator-main .btn-secondary:hover,
+.calc3-calculator-main button[type="reset"]:hover {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+}
+
+/* === Tabs === */
+.calc3-calculator-main .unit-tabs,
+.calc3-calculator-main .tab-group,
+.calc3-calculator-main [class*="tabs"] {
+  display: flex; gap: 0;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+  padding: 0;
+  border-radius: 0;
+  border-bottom: var(--rule-thin) solid var(--ink);
+}
+.calc3-calculator-main .unit-tab,
+.calc3-calculator-main [class*="tab"]:not([class*="tabs"]):not([class*="table"]) {
+  padding: 8px 18px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: transparent !important;
+  color: var(--ink-muted) !important;
+  border: none !important;
+  border-bottom: var(--rule-bold) solid transparent !important;
+  margin-bottom: calc(var(--rule-thin) * -1);
+  border-radius: 0 !important;
+  font-family: var(--font);
+}
+.calc3-calculator-main .unit-tab:hover { color: var(--rosso) !important; }
+.calc3-calculator-main .unit-tab.active,
+.calc3-calculator-main .unit-tab.is-active,
+.calc3-calculator-main [class*="tab"].active:not([class*="tabs"]):not([class*="table"]),
+.calc3-calculator-main [class*="tab"].is-active:not([class*="tabs"]):not([class*="table"]) {
+  color: var(--rosso) !important;
+  border-bottom-color: var(--rosso) !important;
+}
+/* Indicatori "pill" assoluti dei tab moderni (es. .miscela-tabs__indicator):
+   incompatibili con lo stile underline del normalizer → via. */
+.calc3-calculator-main [class*="tabs__indicator"],
+.calc3-calculator-main [class*="tab-indicator"] {
+  display: none !important;
+}
+/* I _custom_css nascondono la label tab su mobile lasciando solo l'icona
+   (spesso invisibile col normalizer): la label resta sempre visibile,
+   il contenitore tab wrappa già. */
+@media (max-width: 768px) {
+  .calc3-calculator-main [class*="tab__text"],
+  .calc3-calculator-main [class*="tab-label"] {
+    display: inline !important;
+  }
+}
+
+/* === Preset chips (es. .miscela-preset) — 2026-07-19 ===
+   Sono <button> dentro un contenitore [class*="presets"]: senza queste regole
+   prendono lo stile CTA rossa (padding 10px 22px) in una riga overflow-x
+   → chips giganti tagliate. Qui: riga che wrappa + chip ghost compatta,
+   attiva = rosso pieno. */
+.calc3-calculator-main [class*="presets"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  overflow-x: visible;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+.calc3-calculator-main button[class*="preset"] {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: var(--rule-thin) solid var(--ink) !important;
+  padding: 8px 14px !important;
+  min-height: 40px;
+  font-size: 0.85rem;
+  flex: 0 1 auto;
+}
+.calc3-calculator-main button[class*="preset"]:hover {
+  background: var(--paper-shade) !important;
+  color: var(--ink) !important;
+  border-color: var(--ink) !important;
+}
+.calc3-calculator-main button[class*="preset"].is-active,
+.calc3-calculator-main button[class*="preset"].active {
+  background: var(--rosso) !important;
+  color: var(--paper) !important;
+  border-color: var(--rosso) !important;
+}
+/* Icone SVG inline nei chip (stroke currentColor → ink su ghost, paper su attiva) */
+.calc3-calculator-main [class*="preset__icon"] svg {
+  width: 18px;
+  height: 18px;
+  display: inline-block;
+  vertical-align: -3px;
+}
+
+/* === Stepper +/- (es. .miscela-stepper__btn) — 2026-07-19 ===
+   Bottoni compatti ghost accanto all'input, non CTA primarie. */
+.calc3-calculator-main [class*="stepper"] {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.calc3-calculator-main [class*="stepper"] button,
+.calc3-calculator-main button[class*="stepper"] {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border: var(--rule-thin) solid var(--ink) !important;
+  padding: 0 !important;
+  min-height: 0;
+  height: auto;
+  flex: 1 1 auto;
+  width: 44px;
+  font-size: 1.1rem;
+}
+.calc3-calculator-main [class*="stepper"] button:hover,
+.calc3-calculator-main button[class*="stepper"]:hover {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+}
+
+/* === Residui card/pannelli interni: flat newspaper — 2026-07-19 ===
+   Il _custom_css legacy porta radius/ombre/glassmorphism che il normalizer
+   non azzera (colpisce solo i div di primo livello). */
+.calc3-calculator-main [class*="card"],
+.calc3-calculator-main [class*="panel"],
+.calc3-calculator-main [class*="glass"] {
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* === Results: rule-top/bottom flat === */
+.calc3-calculator-main .result:not(:empty),
+.calc3-calculator-main .output:not(:empty),
+.calc3-calculator-main .calc-result:not(:empty),
+.calc3-calculator-main .results-section,
+.calc3-calculator-main [id*="result"]:not(input):not(select):not(h1):not(h2):not(h3):not(h4):not(:empty):not([id*="result-"]):not([id*="results-"]):not([id*="result_"]):not([class*="result__"]),
+.calc3-calculator-main [id*="risultato"]:not(h1):not(h2):not(h3):not(h4):not(:empty):not([id*="risultato-"]):not([id*="risultati-"]):not([id*="risultato_"]),
+.calc3-calculator-main [class*="result"]:not(input):not(button):not(h1):not(h2):not(h3):not(h4):not(:empty):not([class*="result__"]):not([class*="result-"]):not([class*="results-"]) {
+  background: transparent !important;
+  border: none !important;
+  border-top: var(--rule-bold) solid var(--ink) !important;
+  border-bottom: var(--rule-bold) solid var(--ink) !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-radius: 0 !important;
+  padding: 1.25rem 0 !important;
+  margin: 1.5rem 0 !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.calc3-calculator-main .result strong,
+.calc3-calculator-main [class*="result"] strong,
+.calc3-calculator-main [id*="result"] strong {
+  color: var(--rosso) !important;
+  font-size: 1.6rem;
+  font-weight: 800;
+  display: block;
+  font-variation-settings: "opsz" 60;
+  letter-spacing: -0.015em;
+  margin-top: 4px;
+}
+
+/* === Tables === */
+.calc3-calculator-main tr,
+.calc3-calculator-main tbody tr,
+.calc3-calculator-main thead tr {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+.calc3-calculator-main table {
+  width: 100%;
+  border-collapse: collapse !important;
+  margin: 1.25rem 0;
+  border: none !important;
+  box-shadow: none !important;
+  font-variant-numeric: tabular-nums;
+}
+.calc3-calculator-main th {
+  background: transparent !important;
+  color: var(--rosso) !important;
+  padding: 10px 12px !important;
+  font-weight: 800;
+  font-size: 0.78rem;
+  text-align: left;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none !important;
+  border-bottom: var(--rule-thin) solid var(--ink) !important;
+  font-family: var(--font);
+}
+.calc3-calculator-main td {
+  padding: 10px 12px !important;
+  background: transparent !important;
+  color: var(--ink-soft) !important;
+  border: none !important;
+  border-bottom: var(--rule-hair) solid var(--ink-faint) !important;
+}
+.calc3-calculator-main tr:nth-child(even) td {
+  background: var(--paper-shade) !important;
+}
+.calc3-calculator-main tr:last-child td { border-bottom: none !important; }
+
+/* === Override inline backgrounds / colors === */
+.calc3-calculator-main div,
+.calc3-calculator-main section { background-color: transparent !important; }
+
+/* === Misc === */
+.calc3-calculator-main fieldset {
+  border: none;
+  border-bottom: var(--rule-hair) solid var(--ink);
+  padding: 0 0 1rem;
+  margin-bottom: 1rem;
+}
+.calc3-calculator-main legend {
+  font-weight: 800;
+  color: var(--ink);
+  padding: 0;
+  font-size: 0.9rem;
+  letter-spacing: -0.01em;
+}
+.calc3-calculator-main hr {
+  border: none;
+  border-top: var(--rule-hair) solid var(--ink);
+  margin: 1.25rem 0;
+}
+.calc3-calculator-main .unit,
+.calc3-calculator-main [class*="muted"],
+.calc3-calculator-main small {
+  color: var(--ink-muted) !important;
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .calc3-calculator-main button,
+  .calc3-calculator-main .btn { width: 100%; }
+}
+
+/* === Description (the_content + meta _description_html) === */
+.single-calculator__description {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: var(--rule-thin) solid var(--ink);
+}
+.single-calculator__description h2,
+.single-calculator__description h3 {
+  font-family: var(--font);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin-top: 1.4em;
+  margin-bottom: 0.4em;
+}
+
+/* ============================================================
+   Force light mode on single-calculator pages.
+   Applies only when prefers-color-scheme is dark AND user has
+   not explicitly toggled the manual switch (data-theme attr).
+   The --calc3-* derived variables inherit through cascade.
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="dark"]) body.single-calculator {
+    --ink:         #0e0d0c;
+    --ink-soft:    #2b2724;
+    --ink-muted:   #6b645a;
+    --ink-faint:   #a09a8b;
+    --paper:       #f5efe1;
+    --paper-bright:#fbf6e9;
+    --paper-shade: #ebe3d0;
+    --rosso:       #b22320;
+    --rosso-deep:  #8a1916;
+    --rosso-tint:  #f3d9d4;
+    background-color: #f5efe1;
+    color: #0e0d0c;
+  }
+}
+
+/* Re-declare derived --calc3-* on body so var() resolves with the
+   overridden --paper/--ink in the body's context (CSS custom
+   properties are computed eagerly per-element; child elements
+   inherit already-resolved values). */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="dark"]) body.single-calculator {
+    --calc3-color-bg:           var(--paper);
+    --calc3-color-surface:      var(--paper-bright);
+    --calc3-color-surface-alt:  var(--paper-shade);
+    --calc3-color-border:       var(--ink);
+    --calc3-color-brand:        var(--rosso);
+    --calc3-color-brand-light:  var(--rosso);
+    --calc3-color-base:         var(--rosso);
+    --calc3-color-accent:       var(--ink);
+    --calc3-color-accent-cyan:  var(--ink);
+    --calc3-color-error:        var(--rosso);
+    --calc3-text-color:         var(--ink);
+    --calc3-text-muted:         var(--ink-muted);
+    --calc3-text-color-inverse: var(--paper);
+    --calc3-shadow-md:          4px 4px 0 var(--ink);
+    --calc3-shadow-lg:          6px 6px 0 var(--ink);
+  }
+}
+
+/* ============================================================
+   Mobile spacing — tighter rhythm su viewport stretti (S20 360px etc).
+   Riduce margini/padding eccessivi che generano whitespace e tocco
+   contenuto su contenitori senza padding laterale.
+   ============================================================ */
+@media (max-width: 480px) {
+  .calc3-calculator-page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .single-calculator__widget {
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+  .calc3-calculator-main {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  #bmi-calculator-container {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .calc3-article-share {
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+  .calc3-embed-widget {
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+  .calc3-embed-widget__header {
+    padding: 8px 12px;
+  }
+  .calc3-embed-widget__body {
+    padding: 12px;
+  }
+  .calc3-embed-widget__code {
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+  .article-body,
+  .single-calculator__description {
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+  .bmi-descrizione,
+  .bmi-faq,
+  .bmi-correlati {
+    margin-top: 20px;
+    padding: 16px;
+  }
+  .bmi-descrizione h2,
+  .bmi-faq h2,
+  .bmi-correlati h2 {
+    margin-bottom: 12px;
+  }
+}
+
+/* Higher specificity override per battere _custom_css inline (post meta) */
+@media (max-width: 480px) {
+  body.single-calculator .single-calculator__widget {
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+  body.single-calculator .calc3-article-share {
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+  body.single-calculator .bmi-descrizione,
+  body.single-calculator .bmi-faq,
+  body.single-calculator .bmi-correlati,
+  body.single-calculator .calc3-calculator-block,
+  body.single-calculator .calc3-content-block,
+  body.single-calculator .single-calculator__description > section,
+  body.single-calculator .single-calculator__description > div {
+    margin-top: 20px;
+    padding: 16px;
+  }
+  body.single-calculator .bmi-descrizione h2,
+  body.single-calculator .bmi-faq h2,
+  body.single-calculator .bmi-correlati h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 1.25em;
+  }
+  body.single-calculator .bmi-descrizione h3,
+  body.single-calculator .bmi-faq h3,
+  body.single-calculator .bmi-correlati h3 {
+    margin-top: 16px;
+    margin-bottom: 8px;
+    font-size: 1.05em;
+  }
+  body.single-calculator .faq-item {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+}
+
+/* Override inline style="margin: 28px auto" generato dal template PHP
+   sul wrapper .single-calculator__widget — solo !important batte inline. */
+@media (max-width: 480px) {
+  body.single-calculator .single-calculator__widget,
+  body.single-calculator .calc3-calculator-main {
+    margin-top: 16px !important;
+    margin-bottom: 16px !important;
+  }
+  body.single-calculator .calc3-article-share {
+    margin-top: 12px !important;
+    margin-bottom: 12px !important;
+  }
+}
+
+/* ============================================================
+   Uniforma sfondi blocchi descrittivi calcolatori — coerenti
+   con il paper del body (no piu' mismatch fra paper, paper-bright,
+   paper-shade su 3 'card' annidati).
+   Battaglia con _custom_css inline dei calcolatori che usa
+   var(--calc3-color-surface*) — qui forziamo trasparenza visiva.
+   ============================================================ */
+body.single-calculator .bmi-descrizione,
+body.single-calculator .bmi-faq,
+body.single-calculator .bmi-correlati,
+body.single-calculator .calc3-content-block,
+body.single-calculator .calc-content-block,
+body.single-calculator .single-calculator__description > section,
+body.single-calculator .single-calculator__description > div:not(.calc3-share-result):not(.calc3-affiliate-cta):not(.calc3-embed-widget):not(.calc3-article-share) {
+  background: transparent;
+}
+body.single-calculator .faq-item {
+  background: var(--paper-bright);
+  border-left: 3px solid var(--rosso);
+}
+
+/* ============================================================
+   CTA Post-Risultato (override per-calcolatore) - 2026-05-11
+   Specificità rinforzata per superare reset del theme quotidiano
+   ============================================================ */
+aside.calc3-cta-post-result {
+    display: block;
+    margin: 1rem 0 1.5rem;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(135deg, var(--calc3-color-brand, #4A90E2) 0%, #357ABD 100%);
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(74, 144, 226, 0.18);
+    color: #fff;
+    box-sizing: border-box;
+}
+.calc3-cta-post-result .calc3-cta-post-result__inner {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+.calc3-cta-post-result .calc3-cta-post-result__text {
+    flex: 1 1 240px;
+    min-width: 0;
+}
+.calc3-cta-post-result .calc3-cta-post-result__label {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fff;
+    margin: 0;
+}
+.calc3-cta-post-result .calc3-cta-post-result__sublabel {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.92rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.95);
+}
+a.calc3-cta-post-result__btn,
+.calc3-cta-post-result .calc3-cta-post-result__btn {
+    flex-shrink: 0;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    background: #fff !important;
+    color: #2c5aa0 !important;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none !important;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    white-space: nowrap;
+    line-height: 1.2;
+    min-height: 44px;
+    box-sizing: border-box;
+    border: none;
+    cursor: pointer;
+}
+a.calc3-cta-post-result__btn:hover,
+a.calc3-cta-post-result__btn:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    background: #fafdff !important;
+    color: #1e3a6f !important;
+    text-decoration: none !important;
+}
+a.calc3-cta-post-result__btn:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.85);
+    outline-offset: 2px;
+}
+.calc3-cta-post-result__btn i {
+    transition: transform 0.18s ease;
+}
+a.calc3-cta-post-result__btn:hover i {
+    transform: translateX(3px);
+}
+.calc3-cta-post-result .calc3-cta-post-result__disclosure {
+    margin: 0.75rem 0 0;
+    font-size: 0.75rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+    aside.calc3-cta-post-result {
+        padding: 1rem 1.1rem;
+        border-radius: 12px;
+    }
+    .calc3-cta-post-result .calc3-cta-post-result__inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.85rem;
+    }
+    a.calc3-cta-post-result__btn {
+        width: 100%;
+        padding: 0.85rem 1rem;
+    }
+    .calc3-cta-post-result .calc3-cta-post-result__label {
+        font-size: 1rem;
+    }
+}
+
+html[data-theme="dark"] aside.calc3-cta-post-result {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2d4a7a 100%);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+html[data-theme="dark"] a.calc3-cta-post-result__btn {
+    background: #e0e6ed !important;
+    color: #1e2330 !important;
+}
+html[data-theme="dark"] a.calc3-cta-post-result__btn:hover,
+html[data-theme="dark"] a.calc3-cta-post-result__btn:focus-visible {
+    background: #fff !important;
+    color: #1e2330 !important;
+}
+html[data-theme="dark"] .calc3-cta-post-result .calc3-cta-post-result__disclosure {
+    color: rgba(224, 230, 237, 0.78);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a.calc3-cta-post-result__btn,
+    .calc3-cta-post-result__btn i {
+        transition: none;
+    }
+    a.calc3-cta-post-result__btn:hover {
+        transform: none;
+    }
+    a.calc3-cta-post-result__btn:hover i {
+        transform: none;
+    }
+}
+
+/* ─── Barra azione post-risultato (Copia risultato) — fix dead-click 2026-06-09 ───
+   Si rivela via JS quando appare un risultato. Bottone secondario (ghost) per non
+   competere con la CTA primaria; assorbe i click sull'area risultato. */
+.calc3q-result-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin: .5rem 0 1.1rem;
+}
+.calc3q-result-actions[hidden] { display: none; }
+.calc3q-result-actions__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .5rem .9rem;
+    font: 600 .85rem/1.2 inherit;
+    color: var(--calc3-color-brand, #4A90E2);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.calc3q-result-actions__btn:hover,
+.calc3q-result-actions__btn:focus-visible {
+    background: var(--calc3-color-brand, #4A90E2);
+    color: #fff;
+    outline: none;
+}
+.calc3q-result-actions__btn.is-copied {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #fff;
+}
+html[data-theme="dark"] .calc3q-result-actions__btn {
+    color: #6ba8e8;
+}
+html[data-theme="dark"] .calc3q-result-actions__btn:hover,
+html[data-theme="dark"] .calc3q-result-actions__btn:focus-visible {
+    background: #6ba8e8;
+    color: #10141c;
+}
+@media (prefers-reduced-motion: reduce) {
+    .calc3q-result-actions__btn { transition: none; }
+}
+
+
+/* ---- CSS specifico del calcolatore (_custom_css) ---- */
+/* ========================================
+   CALCOLATORE RIVALUTAZIONE ISTAT AFFITTO
+   ======================================== */
+
+.calc-istat-affitto {
+    --istat-primary: #4A90E2;
+    --istat-primary-dark: #357ABD;
+    --istat-accent: #00D4FF;
+    --istat-success: #10B981;
+    --istat-warning: #F59E0B;
+    --istat-error: #EF4444;
+    --istat-bg: #F8FAFC;
+    --istat-surface: #FFFFFF;
+    --istat-border: #E2E8F0;
+    --istat-text: #1E293B;
+    --istat-text-muted: #64748B;
+    --istat-radius: 16px;
+    --istat-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+    font-family: 'King', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--istat-bg);
+    border-radius: var(--istat-radius);
+    padding: 2rem;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.calc-istat-affitto__header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.calc-istat-affitto__icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1rem;
+    background: linear-gradient(135deg, var(--istat-primary) 0%, var(--istat-accent) 100%);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(74, 144, 226, 0.3);
+}
+
+.calc-istat-affitto__icon svg {
+    width: 36px;
+    height: 36px;
+    color: white;
+}
+
+.calc-istat-affitto__subtitle {
+    color: var(--istat-text-muted);
+    font-size: 1rem;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Form Sections */
+.calc-istat-affitto__section {
+    background: var(--istat-surface);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--istat-border);
+}
+
+.calc-istat-affitto__section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--istat-text);
+    margin: 0 0 1.25rem;
+    font-family: 'Technor', sans-serif;
+}
+
+.calc-istat-affitto__section-num {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, var(--istat-primary) 0%, var(--istat-accent) 100%);
+    color: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+/* Form Fields */
+.calc-istat-affitto__field {
+    margin-bottom: 1.25rem;
+}
+
+.calc-istat-affitto__field:last-child {
+    margin-bottom: 0;
+}
+
+.calc-istat-affitto__field label {
+    display: block;
+    font-weight: 600;
+    color: var(--istat-text);
+    margin-bottom: 0.5rem;
+    font-size: 0.9375rem;
+}
+
+.calc-istat-affitto__input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.calc-istat-affitto__currency {
+    position: absolute;
+    left: 1rem;
+    color: var(--istat-text-muted);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.calc-istat-affitto__input-wrap input {
+    padding-left: 2.5rem;
+}
+
+.calc-istat-affitto input[type="number"],
+.calc-istat-affitto select {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--istat-border);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--istat-text);
+    background: var(--istat-surface);
+    transition: all 0.2s ease;
+    -moz-appearance: textfield;
+}
+
+.calc-istat-affitto input[type="number"]::-webkit-outer-spin-button,
+.calc-istat-affitto input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.calc-istat-affitto input:focus,
+.calc-istat-affitto select:focus {
+    outline: none;
+    border-color: var(--istat-primary);
+    box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.15);
+}
+
+.calc-istat-affitto select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 18px;
+    padding-right: 2.5rem;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.calc-istat-affitto__hint {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--istat-text-muted);
+    line-height: 1.4;
+}
+
+.calc-istat-affitto__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.calc-istat-affitto__field--half {
+    margin-bottom: 0;
+}
+
+/* Info Box */
+.calc-istat-affitto__info-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, rgba(74, 144, 226, 0.08) 0%, rgba(0, 212, 255, 0.05) 100%);
+    border-radius: 10px;
+    margin-top: 1rem;
+    border: 1px solid rgba(74, 144, 226, 0.2);
+}
+
+.calc-istat-affitto__info-box svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--istat-primary);
+}
+
+.calc-istat-affitto__info-box span {
+    font-size: 0.875rem;
+    color: var(--istat-text-muted);
+    line-height: 1.5;
+}
+
+/* Advanced Section */
+.calc-istat-affitto__section--advanced {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.calc-istat-affitto__toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: var(--istat-surface);
+    border: 1px solid var(--istat-border);
+    border-radius: 10px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--istat-text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.calc-istat-affitto__toggle:hover {
+    background: #F1F5F9;
+}
+
+.calc-istat-affitto__toggle svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+}
+
+.calc-istat-affitto__toggle.active svg {
+    transform: rotate(180deg);
+}
+
+.calc-istat-affitto__advanced-content {
+    margin-top: 1rem;
+    padding: 1.5rem;
+    background: var(--istat-surface);
+    border: 1px solid var(--istat-border);
+    border-radius: 10px;
+}
+
+/* Action Buttons */
+.calc-istat-affitto__actions {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.calc-istat-affitto__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 1rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: 'Technor', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.calc-istat-affitto__btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.calc-istat-affitto__btn--primary {
+    background: linear-gradient(135deg, var(--istat-primary) 0%, var(--istat-primary-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 14px rgba(74, 144, 226, 0.35);
+}
+
+.calc-istat-affitto__btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 144, 226, 0.45);
+}
+
+.calc-istat-affitto__btn--primary:active {
+    transform: translateY(0);
+}
+
+.calc-istat-affitto__btn--secondary {
+    background: var(--istat-surface);
+    color: var(--istat-text-muted);
+    border: 2px solid var(--istat-border);
+}
+
+.calc-istat-affitto__btn--secondary:hover {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+}
+
+/* Results */
+.calc-istat-affitto__result {
+    margin-top: 2rem;
+    padding: 2rem;
+    background: var(--istat-surface);
+    border-radius: var(--istat-radius);
+    border: 2px solid var(--istat-success);
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.15);
+}
+
+.calc-istat-affitto__result-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--istat-border);
+}
+
+.calc-istat-affitto__result-header svg {
+    width: 28px;
+    height: 28px;
+    color: var(--istat-success);
+}
+
+.calc-istat-affitto__result-header h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--istat-text);
+    margin: 0;
+    font-family: 'Technor', sans-serif;
+}
+
+.calc-istat-affitto__result-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.calc-istat-affitto__result-card {
+    background: var(--istat-bg);
+    border-radius: 12px;
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.calc-istat-affitto__result-card--main {
+    background: linear-gradient(135deg, var(--istat-primary) 0%, var(--istat-accent) 100%);
+    grid-column: 1 / -1;
+}
+
+.calc-istat-affitto__result-card--main .calc-istat-affitto__result-label,
+.calc-istat-affitto__result-card--main .calc-istat-affitto__result-value {
+    color: white;
+}
+
+.calc-istat-affitto__result-label {
+    display: block;
+    font-size: 0.8125rem;
+    color: var(--istat-text-muted);
+    margin-bottom: 0.375rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.calc-istat-affitto__result-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--istat-text);
+    font-family: 'Technor', sans-serif;
+}
+
+.calc-istat-affitto__result-card--main .calc-istat-affitto__result-value {
+    font-size: 2.25rem;
+}
+
+.calc-istat-affitto__result-value--accent {
+    color: var(--istat-success);
+}
+
+/* Details Table */
+.calc-istat-affitto__result-details {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--istat-border);
+}
+
+.calc-istat-affitto__result-details h4 {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--istat-text);
+    margin: 0 0 1rem;
+    font-family: 'Technor', sans-serif;
+}
+
+.calc-istat-affitto__table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.calc-istat-affitto__table td {
+    padding: 0.75rem 0;
+    font-size: 0.9375rem;
+    border-bottom: 1px solid var(--istat-border);
+}
+
+.calc-istat-affitto__table td:first-child {
+    color: var(--istat-text-muted);
+}
+
+.calc-istat-affitto__table td:last-child {
+    text-align: right;
+    font-weight: 600;
+    color: var(--istat-text);
+}
+
+.calc-istat-affitto__table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Disclaimer */
+.calc-istat-affitto__disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: rgba(245, 158, 11, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.calc-istat-affitto__disclaimer svg {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    color: var(--istat-warning);
+}
+
+.calc-istat-affitto__disclaimer p {
+    margin: 0;
+    font-size: 0.8125rem;
+    color: #92400E;
+    line-height: 1.5;
+}
+
+.calc-istat-affitto__disclaimer a {
+    color: var(--istat-primary);
+    text-decoration: underline;
+}
+
+/* Error */
+.calc-istat-affitto__error {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: 10px;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.calc-istat-affitto__error svg {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    color: var(--istat-error);
+}
+
+.calc-istat-affitto__error span {
+    font-size: 0.9375rem;
+    color: #991B1B;
+}
+
+/* Dark Mode */
+[data-theme="dark"] .calc-istat-affitto {
+    --istat-bg: #1a1f2e;
+    --istat-surface: #1e2330;
+    --istat-border: #2d3445;
+    --istat-text: #e2e8f0;
+    --istat-text-muted: #94a3b8;
+}
+
+[data-theme="dark"] .calc-istat-affitto select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .calc-istat-affitto__toggle:hover {
+    background: #252a3a;
+}
+
+[data-theme="dark"] .calc-istat-affitto__btn--secondary {
+    background: #252a3a;
+    border-color: var(--istat-border);
+    color: var(--istat-text);
+}
+
+[data-theme="dark"] .calc-istat-affitto__btn--secondary:hover {
+    background: #2d3445;
+}
+
+[data-theme="dark"] .calc-istat-affitto__disclaimer {
+    background: rgba(245, 158, 11, 0.08);
+}
+
+[data-theme="dark"] .calc-istat-affitto__disclaimer p {
+    color: #FCD34D;
+}
+
+[data-theme="dark"] .calc-istat-affitto__error {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+[data-theme="dark"] .calc-istat-affitto__error span {
+    color: #FCA5A5;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .calc-istat-affitto {
+        padding: 1.25rem;
+        border-radius: 12px;
+    }
+
+    .calc-istat-affitto__row {
+        grid-template-columns: 1fr;
+    }
+
+    .calc-istat-affitto__field--half {
+        margin-bottom: 1.25rem;
+    }
+
+    .calc-istat-affitto__actions {
+        grid-template-columns: 1fr;
+    }
+
+    .calc-istat-affitto__result-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .calc-istat-affitto__result-card--main {
+        grid-column: auto;
+    }
+
+    .calc-istat-affitto__result-value {
+        font-size: 1.5rem;
+    }
+
+    .calc-istat-affitto__result-card--main .calc-istat-affitto__result-value {
+        font-size: 2rem;
+    }
+}
+/* ---- cornice nativa dell app ---- */
+
+/* Cornice nativa dell'app — non viene dal tema del sito */
+:root { --cg-accent: #2E5E3A; }
+html, body { margin:0; padding:0; background:#F5F1E8; }
+body { -webkit-tap-highlight-color: transparent; }
+.cg-app { display:flex; flex-direction:column; min-height:100vh; }
+.cg-app__bar {
+  background: var(--cg-accent); color:#fff;
+  padding: calc(env(safe-area-inset-top) + 14px) 16px 14px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.18);
+}
+.cg-app__bar h1 { margin:0; font-size:1.05rem; font-weight:600; letter-spacing:.01em; }
+.cg-app__body { flex:1 0 auto; padding:16px; }
+.cg-app__foot {
+  flex-shrink:0; padding:20px 16px calc(env(safe-area-inset-bottom) + 20px);
+  border-top:1px solid rgba(0,0,0,.08); text-align:center;
+}
+.cg-share {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--cg-accent); color:#fff; border:0; border-radius:8px;
+  padding:12px 20px; font-size:.95rem; font-weight:600; cursor:pointer;
+  font-family:inherit;
+}
+.cg-share:active { opacity:.85; }
+.cg-share[hidden] { display:none; }
+.cg-app__note { margin:14px 0 0; font-size:.78rem; color:#6b6459; line-height:1.5; }
+.cg-app__note a { color:var(--cg-accent); }
+.cg-offline { margin:10px 0 0; font-size:.72rem; color:#8a8378; }
+
+/* Correzioni ai calcolatori dentro l'app. Il tema forza "input { padding: 8px 0 !important }"
+   e "h2, p { color: var(--ink) !important }": qui si ripristina solo il necessario, per
+   selettore mirato, senza toccare le regole globali del tema. */
+/* Rivalutazione ISTAT: il simbolo € (assoluto, left 1rem) copriva le cifre del canone. */
+.calc3-calculator-main .calc-istat-affitto__input-wrap input { padding-left: 2.5rem !important; }
+/* Metri Quadri: margin-left:10px inline su due bottoni li spostava fuori colonna. */
+.calc3-calculator-main #mq-calculator button { margin-left: 0 !important; }
+/* Metri Quadri: "Esporta CSV" scarica un blob, e la WebView senza DownloadListener lo ignora:
+   nell'app era un pulsante morto (provato sull'emulatore il 18-nov-2026). Il risultato si
+   manda con "Condividi risultato". */
+.calc3-calculator-main button[onclick="exportCSV()"] { display: none !important; }
+/* Simulatore 730: titolo e sottotitolo scuri sul riquadro blu, il CSS del calcolatore li vuole bianchi. */
+.calc3-calculator-main .f730-calc__header .f730-calc__title,
+.calc3-calculator-main .f730-calc__header .f730-calc__subtitle { color: #ffffff !important; }

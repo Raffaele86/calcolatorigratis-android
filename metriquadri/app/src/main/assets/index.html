@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calcolatore Metri Quadri</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="cg-app">
+  <header class="cg-app__bar"><h1>Calcolatore Metri Quadri</h1></header>
+  <div class="cg-app__body">
+    <div class="calc3-calculator-main">
+<div id="mq-calculator" style="font-family: 'Inter', sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #ccc; border-radius: 10px;">
+  <div id="room-list">
+    <div class="room" style="margin-bottom: 15px;">
+      <input type="text" placeholder="Nome area (es. Cucina)" class="room-name" style="width: 100%; padding: 10px; margin-bottom: 5px; border: 1px solid #ccc; border-radius: 5px;" aria-label="Nome area (es. Cucina)">
+      <div style="display: flex; gap: 10px;">
+        <input type="number" placeholder="Lunghezza (m)" class="length" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" aria-label="Lunghezza (m)">
+        <input type="number" placeholder="Larghezza (m)" class="width" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px;" aria-label="Larghezza (m)">
+      </div>
+    </div>
+  </div>
+
+  <button onclick="addRoom()" style="margin-top: 10px; background-color: #0a58ca; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer;">➕ Aggiungi Area</button>
+  <button onclick="calculateTotal()" style="background-color: #0a58ca; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; margin-left: 10px;">🧮 Calcola Totale</button>
+  <button onclick="resetCalculator()" style="background-color: #a86408; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; margin-left: 10px;">♻️ Reset</button>
+  <button onclick="exportCSV()" style="background-color: #0a58ca; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; margin-top: 10px;">⬇️ Esporta CSV</button>
+
+  <div id="result" style="margin-top: 20px; font-size: 1.2rem;"></div>
+</div>
+
+<style>
+  #mq-calculator button:hover {
+    opacity: 0.9;
+  }
+
+  #mq-calculator button:hover:nth-child(2),
+  #mq-calculator button:hover:nth-child(4) {
+    background-color: #0056b3;
+  }
+
+  #mq-calculator button:hover:nth-child(3) {
+    background-color: #965a05;
+  }
+
+  @media (max-width: 600px) {
+    #mq-calculator input {
+      font-size: 1rem;
+    }
+
+    #mq-calculator button {
+      width: 100%;
+      margin: 5px 0;
+    }
+
+    #mq-calculator div {
+      flex-direction: column;
+    }
+  }
+</style>
+    </div>
+  </div>
+  <footer class="cg-app__foot">
+    <button type="button" id="cg-share" class="cg-share">Condividi risultato</button>
+    <p class="cg-app__note">
+      Versione web e approfondimenti su
+      <a href="https://calcolatorigratis.com/calcolatore-metri-quadri/">calcolatorigratis.com</a>
+    </p>
+    <p class="cg-offline">Funziona senza connessione: tutti i calcoli avvengono sul dispositivo.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

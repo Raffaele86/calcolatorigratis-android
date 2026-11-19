@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Metri Quadri</string>
+    <string name="share_title">Condividi il risultato</string>
+    <string name="no_browser">Nessun browser disponibile sul dispositivo</string>
+</resources>

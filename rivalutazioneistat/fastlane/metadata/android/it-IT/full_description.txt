@@ -1,0 +1,22 @@
+Rivalutazione ISTAT Affitto calcola il nuovo canone di locazione dopo l'aggiornamento annuale, in base alla variazione dell'indice dei prezzi al consumo per le famiglie di operai e impiegati al netto dei tabacchi (FOI), l'indice che l'ISTAT pubblica per le rivalutazioni monetarie come quella del canone d'affitto.
+
+COME FUNZIONA
+Inserisci il canone mensile attuale, scegli se il contratto prevede l'aggiornamento al 75% o al 100% della variazione ISTAT e indica mese e anno da cui decorre l'aumento. L'app usa la variazione annua del mese precedente a quello di decorrenza e mostra il nuovo canone, l'aumento al mese e l'aumento all'anno, con il dettaglio del calcolo.
+
+INDICI INCLUSI
+Le variazioni annue dell'indice FOI da gennaio 2024 a ottobre 2026 sono già nell'app, prese dai dati pubblicati dall'ISTAT. Per i mesi successivi inserisci a mano, nelle opzioni avanzate, la variazione pubblicata dall'ISTAT: l'app non usa stime né valori che non ha.
+
+A CHI SERVE
+Al proprietario, per preparare la richiesta di aggiornamento del canone; all'inquilino, per controllare che l'aumento richiesto corrisponda a quanto previsto dal contratto.
+
+FUNZIONA SENZA CONNESSIONE
+L'app non chiede nessun permesso, nemmeno l'accesso a internet: i calcoli avvengono sul telefono, anche in aereo o dove non c'è campo. Niente registrazione, niente pubblicità, nessun dato inviato.
+
+CONDIVIDI IL RISULTATO
+Con un tocco mandi il conteggio all'inquilino, al proprietario o all'amministratore, con la condivisione di Android.
+
+UNA NOTA
+La percentuale da applicare dipende dal tuo contratto: controlla le sue clausole prima di comunicare l'aggiornamento. L'app non è collegata all'ISTAT né ad altri enti pubblici; gli indici sono pubblicati dall'ISTAT su istat.it.
+
+SOFTWARE LIBERO
+Il codice sorgente è pubblicato con licenza GPL-3.0 o successiva. La versione web dello strumento, con la guida, è su calcolatorigratis.com.

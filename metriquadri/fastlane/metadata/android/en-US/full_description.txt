@@ -1,0 +1,22 @@
+Metri Quadri works out the floor area of rooms and spaces from their length and width, and adds the areas up into a single total. The app interface is in Italian.
+
+HOW IT WORKS
+Give each area a name (living room, bedroom, kitchen…), enter length and width in metres, decimals included, and add as many areas as you need. "Calcola totale" (calculate total) shows the area of each room and the total in square metres; "Reset" clears everything. Areas with missing or invalid measurements are left out of the total, so a forgotten field does not distort the result.
+
+WHAT IT IS FOR
+• working out how much flooring, parquet or tiles to buy
+• estimating the surface of walls to paint or floors to clean
+• getting an idea of the floor area of a flat, room by room
+• preparing measurements to send to a builder, painter or estate agent
+
+WORKS OFFLINE
+The app requests no permissions at all, not even internet access: every calculation happens on the phone, also in flight mode or with no signal. No sign-up, no ads, no data sent anywhere.
+
+SHARE THE RESULT
+One tap sends the total and the breakdown by area via message or email, using Android's share sheet.
+
+A LIMIT TO KNOW
+Each area is treated as a rectangle, length times width. For an L-shaped room or one with recesses, split it into rectangles and enter them as separate areas: the app adds them up.
+
+FREE SOFTWARE
+The source code is released under the GPL-3.0-or-later licence. The web version of this tool, with a guide in Italian, is at calcolatorigratis.com.

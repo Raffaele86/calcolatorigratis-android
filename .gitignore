@@ -1,0 +1,36 @@
+# Uscite di Gradle e dell'IDE
+build/
+.gradle/
+.idea/
+.kotlin/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Percorsi personali dell'Android SDK: li scrive build.mjs, non vanno pubblicati
+local.properties
+
+# Wrapper binario: F-Droid usa il suo Gradle, la versione sta in gradle-wrapper.properties
+gradlew
+gradlew.bat
+gradle-wrapper.jar
+
+# Firma: chiavi, password e file di configurazione della firma non entrano mai nel repository
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+signing.properties
+*.idsig
+
+# Pacchetti compilati
+*.apk
+*.aab
+
+# Segreti in genere
+.env
+.env.*
+*.token

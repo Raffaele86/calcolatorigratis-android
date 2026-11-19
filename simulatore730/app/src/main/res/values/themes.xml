@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cg_accent">#8E2A2B</color>
+    <color name="cg_surface">#F5F1E8</color>
+
+    <style name="Theme.Cg" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@color/cg_accent</item>
+        <item name="android:navigationBarColor">@color/cg_surface</item>
+        <item name="android:windowBackground">@drawable/splash</item>
+    </style>
+</resources>

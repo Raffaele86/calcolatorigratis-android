@@ -1,0 +1,3 @@
+# Nessuna conversione dei fine riga: gli asset esportati da WordPress sono in CRLF e il
+# repository deve contenere esattamente i byte da cui e' stata compilata ogni versione.
+* -text

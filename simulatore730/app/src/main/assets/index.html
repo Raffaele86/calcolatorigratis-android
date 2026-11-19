@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simulatore 730 Precompilato 2026</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="cg-app">
+  <header class="cg-app__bar"><h1>Simulatore 730 Precompilato 2026</h1></header>
+  <div class="cg-app__body">
+    <div class="calc3-calculator-main">
+<div class="f730-calc">
+  <div class="f730-calc__header">
+    <div class="f730-calc__icon">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" width="48" height="48">
+        <rect x="8" y="4" width="32" height="40" rx="4" stroke="currentColor" stroke-width="2.5" fill="none"/>
+        <path d="M16 12h16M16 20h16M16 28h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="34" cy="34" r="7" fill="currentColor" opacity="0.15"/>
+        <path d="M31 34h6M34 31v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h2 class="f730-calc__title">Simulatore 730 Precompilato 2026</h2>
+    <p class="f730-calc__subtitle">Stima il rimborso o il debito IRPEF dalla dichiarazione dei redditi</p>
+  </div>
+
+  <div class="f730-calc__body">
+    <div class="f730-calc__section">
+      <h3 class="f730-calc__section-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        Redditi
+      </h3>
+      <div class="f730-calc__field">
+        <label class="f730-calc__label" for="f730-reddito-dip">Reddito da lavoro dipendente</label>
+        <div class="f730-calc__input-wrap">
+          <span class="f730-calc__input-prefix">&euro;</span>
+          <input class="f730-calc__input" type="number" id="f730-reddito-dip" min="0" step="100" placeholder="0">
+        </div>
+      </div>
+      <div class="f730-calc__field">
+        <label class="f730-calc__label" for="f730-reddito-altri">Reddito da altre fonti</label>
+        <div class="f730-calc__input-wrap">
+          <span class="f730-calc__input-prefix">&euro;</span>
+          <input class="f730-calc__input" type="number" id="f730-reddito-altri" min="0" step="100" value="0" placeholder="0">
+        </div>
+      </div>
+      <div class="f730-calc__field">
+        <label class="f730-calc__label" for="f730-irpef-trattenuta">IRPEF gi&agrave; trattenuta dal sostituto</label>
+        <div class="f730-calc__input-wrap">
+          <span class="f730-calc__input-prefix">&euro;</span>
+          <input class="f730-calc__input" type="number" id="f730-irpef-trattenuta" min="0" step="100" placeholder="0">
+        </div>
+      </div>
+    </div>
+
+    <div class="f730-calc__section">
+      <h3 class="f730-calc__section-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 14l-4 4m0 0l4 4m-4-4h11a4 4 0 000-8h-1"/></svg>
+        Spese detraibili
+      </h3>
+      <div class="f730-calc__field">
+        <label class="f730-calc__label" for="f730-spese-mediche">Spese mediche sostenute</label>
+        <div class="f730-calc__input-wrap">
+          <span class="f730-calc__input-prefix">&euro;</span>
+          <input class="f730-calc__input" type="number" id="f730-spese-mediche" min="0" step="10" value="0" placeholder="0">
+        </div>
+        <span class="f730-calc__hint">Franchigia di &euro;129,11</span>
+      </div>
+      <div class="f730-calc__field">
+        <label class="f730-calc__label" for="f730-interessi-mutuo">Interessi passivi mutuo prima casa</label>
+        <div class="f730-calc__input-wrap">
+          <span class="f730-calc__input-prefix">&euro;</span>
+          <input class="f730-calc__input" type="number" id="f730-interessi-mutuo" min="0" max="4000" step="10" value="0" placeholder="0">
+        </div>
+        <span class="f730-calc__hint">Massimo detraibile: &euro;4.000</span>
+      </div>
+      <div class="f730-calc__field">
+        <label class="f730-calc__label" for="f730-ristrutturazione">Spese ristrutturazione</label>
+        <div class="f730-calc__input-wrap">
+          <span class="f730-calc__input-prefix">&euro;</span>
+          <input class="f730-calc__input" type="number" id="f730-ristrutturazione" min="0" max="96000" step="100" value="0" placeholder="0">
+        </div>
+        <label class="f730-calc__check"><input type="checkbox" id="f730-ristrutt-principale"> Interventi sull&rsquo;abitazione principale</label>
+        <span class="f730-calc__hint">Spese 2025: 36%, elevato al 50% per l&rsquo;abitazione principale. Massimo &euro;96.000, in 10 rate annuali</span>
+      </div>
+      <div class="f730-calc__field">
+        <label class="f730-calc__label" for="f730-bonus-mobili">Spese bonus mobili</label>
+        <div class="f730-calc__input-wrap">
+          <span class="f730-calc__input-prefix">&euro;</span>
+          <input class="f730-calc__input" type="number" id="f730-bonus-mobili" min="0" max="5000" step="100" value="0" placeholder="0">
+        </div>
+      </div>
+      <div class="f730-calc__field">
+        <label class="f730-calc__label" for="f730-assicurazione">Assicurazione vita/infortuni</label>
+        <div class="f730-calc__input-wrap">
+          <span class="f730-calc__input-prefix">&euro;</span>
+          <input class="f730-calc__input" type="number" id="f730-assicurazione" min="0" max="530" step="10" value="0" placeholder="0">
+        </div>
+        <span class="f730-calc__hint">Massimo detraibile: &euro;530</span>
+      </div>
+      <div class="f730-calc__field">
+        <label class="f730-calc__label" for="f730-donazioni">Erogazioni liberali / donazioni</label>
+        <div class="f730-calc__input-wrap">
+          <span class="f730-calc__input-prefix">&euro;</span>
+          <input class="f730-calc__input" type="number" id="f730-donazioni" min="0" max="30000" step="10" value="0" placeholder="0">
+        </div>
+      </div>
+    </div>
+
+    <div class="f730-calc__section">
+      <h3 class="f730-calc__section-title">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        Familiari a carico
+      </h3>
+      <div class="f730-calc__field f730-calc__field--inline">
+        <label class="f730-calc__label" for="f730-coniuge">Coniuge a carico</label>
+        <label class="f730-calc__toggle">
+          <input type="checkbox" id="f730-coniuge">
+          <span class="f730-calc__toggle-track"></span>
+        </label>
+      </div>
+      <div class="f730-calc__field">
+        <label class="f730-calc__label" for="f730-figli">Figli a carico dai 21 ai 29 anni (o disabili)</label>
+        <select class="f730-calc__select" id="f730-figli">
+          <option value="0">0 figli</option>
+          <option value="1">1 figlio</option>
+          <option value="2">2 figli</option>
+          <option value="3">3 figli</option>
+          <option value="4">4 figli</option>
+          <option value="5">5 figli</option>
+        </select>
+        <span class="f730-calc__hint">I figli sotto i 21 anni non danno detrazione: c&rsquo;&egrave; l&rsquo;assegno unico</span>
+      </div>
+    </div>
+
+    <button class="f730-calc__btn" id="f730-calcola" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Calcola 730
+    </button>
+  </div>
+
+  <div class="f730-calc__results" id="f730-results" style="display:none;">
+    <h3 class="f730-calc__results-title">Risultato Simulazione 730</h3>
+
+    <div class="f730-calc__result-hero" id="f730-result-hero">
+      <span class="f730-calc__result-hero-label" id="f730-result-label">--</span>
+      <span class="f730-calc__result-hero-value" id="f730-result-value">--</span>
+    </div>
+
+    <div class="f730-calc__result-grid">
+      <div class="f730-calc__result-item">
+        <span class="f730-calc__result-item-label">Reddito complessivo</span>
+        <span class="f730-calc__result-item-value" id="f730-r-reddito">--</span>
+      </div>
+      <div class="f730-calc__result-item">
+        <span class="f730-calc__result-item-label">IRPEF lorda</span>
+        <span class="f730-calc__result-item-value" id="f730-r-irpef-lorda">--</span>
+      </div>
+      <div class="f730-calc__result-item">
+        <span class="f730-calc__result-item-label">Detrazioni totali</span>
+        <span class="f730-calc__result-item-value f730-calc__result-item-value--green" id="f730-r-detrazioni">--</span>
+      </div>
+      <div class="f730-calc__result-item">
+        <span class="f730-calc__result-item-label">IRPEF netta</span>
+        <span class="f730-calc__result-item-value" id="f730-r-irpef-netta">--</span>
+      </div>
+      <div class="f730-calc__result-item">
+        <span class="f730-calc__result-item-label">IRPEF gi&agrave; trattenuta</span>
+        <span class="f730-calc__result-item-value" id="f730-r-trattenuta">--</span>
+      </div>
+    </div>
+
+    <div class="f730-calc__detail" id="f730-detail">
+      <h4 class="f730-calc__detail-title">Dettaglio detrazioni</h4>
+      <div id="f730-detail-list"></div>
+    </div>
+
+    <p class="f730-calc__disclaimer">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Simulazione a scopo informativo. Per il calcolo esatto rivolgiti a un CAF o commercialista.
+    </p>
+  </div>
+</div>
+    </div>
+  </div>
+  <footer class="cg-app__foot">
+    <button type="button" id="cg-share" class="cg-share">Condividi risultato</button>
+    <p class="cg-app__note">
+      Versione web e approfondimenti su
+      <a href="https://calcolatorigratis.com/simulatore-730-precompilato/">calcolatorigratis.com</a>
+    </p>
+    <p class="cg-offline">Funziona senza connessione: tutti i calcoli avvengono sul dispositivo.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

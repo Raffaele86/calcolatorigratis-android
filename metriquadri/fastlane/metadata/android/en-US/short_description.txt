@@ -1,0 +1,1 @@
+Add up the square metres of rooms and areas, even without a connection

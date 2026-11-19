@@ -1,0 +1,1 @@
+Calcola i metri quadri di stanze e ambienti, anche senza connessione
